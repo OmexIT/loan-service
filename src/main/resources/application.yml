@@ -1,0 +1,177 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: loan-service
+
+  # Security Configuration
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://dfs-auth-dev.qena.dev/realms/dfs-tests
+
+  # Database Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cline_loan_service
+    driver-class-name: org.postgresql.Driver
+    username: app_user
+    password: pa55P0rt
+
+  # Liquibase Configuration
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  # JPA Configuration
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+
+  # Redis Configuration - Disabled for local testing
+  data:
+    redis:
+      enabled: false
+
+# Loan Service Configuration
+loan:
+  offers:
+    expiration-minutes: 1440 # 24 hours by default
+    max-active-offers: 5 # Maximum number of active offers per customer
+
+  # Sample Loan Product Configuration
+  products:
+    products:
+      "550e8400-e29b-41d4-a716-446655440000": # Sample UUID for Personal Loan
+        productId: "550e8400-e29b-41d4-a716-446655440000"
+        name: "Personal Loan"
+        description: "Standard personal loan for general purposes"
+        active: true
+
+        # Principal amount configuration
+        principal:
+          defaultAmount: 10000.00
+          minAmount: 5000.00
+          maxAmount: 50000.00
+
+        # Interest rate configuration
+        interestRate:
+          rate: 15 # 15% annual interest rate
+          minRate: 12
+          maxRate: 18
+          isFixed: true
+          rateType: "DECLINING_BALANCE"
+          compoundingFrequency: "MONTHLY"
+
+        # Duration configuration
+        duration: "P365D" # 12 months default duration (365 days)
+        minDuration: "P90D" # 3 months minimum (90 days)
+        maxDuration: "P1095D" # 36 months maximum (1095 days)
+
+        # Repayment configuration
+        amortizationMethod: "EQUAL_INSTALLMENTS"
+        repaymentFrequency: "MONTHLY"
+        gracePeriodInDays: 5
+
+        # Charges
+        charges:
+          - name: "Processing Fee"
+            percentage: 2 # 2% of loan amount
+            chargeTime: "DISBURSEMENT"
+            calculationMethod: "PERCENTAGE_OF_DISBURSEMENT_AMOUNT"
+
+          - name: "Late Payment Fee"
+            amount: 500.00
+            chargeTime: "OVERDUE_INSTALLMENT"
+            calculationMethod: "FLAT"
+
+        # Eligibility criteria
+        minimumAge: 21
+        maximumAge: 65
+        minimumCreditScore: 650
+        minimumMonthlyIncome: 5000.00
+        eligibleEmploymentStatuses:
+          - "EMPLOYED"
+          - "SELF_EMPLOYED"
+          - "BUSINESS_OWNER"
+        eligibilityTags:
+          - "SALARY_ACCOUNT_HOLDER"
+          - "EXISTING_CUSTOMER"
+
+        # Risk parameters
+        maximumLoanToIncomeRatio: 0.5
+        maximumDebtServiceRatio: 0.4
+
+        # Processing configuration
+        requiresCollateral: false
+        requiresGuarantor: false
+        autoApprovalEnabled: true
+        autoApprovalMaxAmount: 20000.00
+
+      "550e8400-e29b-41d4-a716-446655440001": # Sample UUID for Business Loan
+        productId: "550e8400-e29b-41d4-a716-446655440001"
+        name: "Business Loan"
+        description: "Loan for small business owners and entrepreneurs"
+        active: true
+
+        # Principal amount configuration
+        principal:
+          defaultAmount: 100000.00
+          minAmount: 50000.00
+          maxAmount: 500000.00
+
+        # Interest rate configuration
+        interestRate:
+          rate: 12 # 12% annual interest rate
+          minRate: 10
+          maxRate: 15
+          isFixed: true
+          rateType: "DECLINING_BALANCE"
+          compoundingFrequency: "MONTHLY"
+
+        # Duration configuration
+        duration: "P730D" # 24 months default duration (730 days)
+        minDuration: "P180D" # 6 months minimum (180 days)
+        maxDuration: "P1825D" # 60 months maximum (1825 days)
+
+        # Repayment configuration
+        amortizationMethod: "EQUAL_PRINCIPAL"
+        repaymentFrequency: "MONTHLY"
+        gracePeriodInDays: 10
+
+        # Charges
+        charges:
+          - name: "Processing Fee"
+            percentage: 1.5 # 1.5% of loan amount
+            chargeTime: "DISBURSEMENT"
+            calculationMethod: "PERCENTAGE_OF_DISBURSEMENT_AMOUNT"
+
+          - name: "Late Payment Fee"
+            percentage: 2 # 2% of overdue amount
+            chargeTime: "OVERDUE_INSTALLMENT"
+            calculationMethod: "PERCENTAGE_OF_AMOUNT_OVERDUE"
+
+        # Eligibility criteria
+        minimumAge: 25
+        maximumAge: 70
+        minimumCreditScore: 700
+        minimumMonthlyIncome: 15000.00
+        eligibleEmploymentStatuses:
+          - "SELF_EMPLOYED"
+          - "BUSINESS_OWNER"
+        eligibilityTags:
+          - "BUSINESS_ACCOUNT_HOLDER"
+          - "EXISTING_CUSTOMER"
+
+        # Risk parameters
+        maximumLoanToIncomeRatio: 0.6
+        maximumDebtServiceRatio: 0.5
+
+        # Processing configuration
+        requiresCollateral: true
+        requiresGuarantor: true
+        autoApprovalEnabled: false
+        autoApprovalMaxAmount: 0.00

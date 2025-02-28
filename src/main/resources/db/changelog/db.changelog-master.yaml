@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: migrations/Version_2025-02-27_112300.sql
+      relativeToChangelogFile: true

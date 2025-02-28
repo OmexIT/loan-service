@@ -1,0 +1,470 @@
+{
+    "client": "Thunder Client",
+    "collectionName": "Loan Service API",
+    "dateExported": "2025-02-27T07:02:37.000Z",
+    "version": "1.1",
+    "folders": [
+        {
+            "_id": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "name": "Loan Controller",
+            "containerId": "",
+            "created": "2025-02-27T07:02:37.000Z",
+            "sortNum": 10000
+        },
+        {
+            "_id": "2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q",
+            "name": "Loan Offer Controller",
+            "containerId": "",
+            "created": "2025-02-27T07:02:37.000Z",
+            "sortNum": 20000
+        },
+        {
+            "_id": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "name": "Loan Transaction Controller",
+            "containerId": "",
+            "created": "2025-02-27T07:02:37.000Z",
+            "sortNum": 30000
+        }
+    ],
+    "requests": [
+        {
+            "_id": "a1b2c3d4-e5f6-g7h8-i9j0-k1l2m3n4o5p6",
+            "colId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "containerId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "name": "Apply for Loan",
+            "url": "http://localhost:8080/api/v1/loans",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"customerId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"productId\": \"123e4567-e89b-12d3-a456-426614174001\",\n  \"principalAmount\": 10000,\n  \"termInDays\": 365,\n  \"preferredDisbursementDate\": \"2025-03-01\",\n  \"age\": 35,\n  \"creditScore\": 750,\n  \"monthlyIncome\": 5000,\n  \"employmentStatus\": \"EMPLOYED\",\n  \"customerTags\": [\"PREMIUM\", \"LOW_RISK\"]\n}",
+                "form": []
+            },
+            "tests": []
+        },
+        {
+            "_id": "b2c3d4e5-f6g7-h8i9-j0k1-l2m3n4o5p6q7",
+            "colId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "containerId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "name": "Get Loan by ID",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "c3d4e5f6-g7h8-i9j0-k1l2-m3n4o5p6q7r8",
+            "colId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "containerId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "name": "Get Loans by Customer ID",
+            "url": "http://localhost:8080/api/v1/loans/customer/123e4567-e89b-12d3-a456-426614174000",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "d4e5f6g7-h8i9-j0k1-l2m3-n4o5p6q7r8s9",
+            "colId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "containerId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "name": "Get Loans by Status",
+            "url": "http://localhost:8080/api/v1/loans/status/ACTIVE",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "e5f6g7h8-i9j0-k1l2-m3n4-o5p6q7r8s9t0",
+            "colId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "containerId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "name": "Approve Loan",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/approve",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "f6g7h8i9-j0k1-l2m3-n4o5-p6q7r8s9t0u1",
+            "colId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "containerId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "name": "Reject Loan",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/reject?reason=Insufficient income",
+            "method": "POST",
+            "sortNum": 60000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "reason",
+                    "value": "Insufficient income",
+                    "isPath": false
+                }
+            ],
+            "tests": []
+        },
+        {
+            "_id": "g7h8i9j0-k1l2-m3n4-o5p6-q7r8s9t0u1v2",
+            "colId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "containerId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "name": "Disburse Loan",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/disburse?disbursementDate=2025-03-01",
+            "method": "POST",
+            "sortNum": 70000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "disbursementDate",
+                    "value": "2025-03-01",
+                    "isPath": false
+                }
+            ],
+            "tests": []
+        },
+        {
+            "_id": "h8i9j0k1-l2m3-n4o5-p6q7-r8s9t0u1v2w3",
+            "colId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "containerId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "name": "Record Repayment",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/repayment?amount=500&paymentDate=2025-03-15",
+            "method": "POST",
+            "sortNum": 80000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "amount",
+                    "value": "500",
+                    "isPath": false
+                },
+                {
+                    "name": "paymentDate",
+                    "value": "2025-03-15",
+                    "isPath": false
+                }
+            ],
+            "tests": []
+        },
+        {
+            "_id": "i9j0k1l2-m3n4-o5p6-q7r8-s9t0u1v2w3x4",
+            "colId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "containerId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "name": "Waive Charge",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/charges/123e4567-e89b-12d3-a456-426614174002/waive",
+            "method": "POST",
+            "sortNum": 90000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "j0k1l2m3-n4o5-p6q7-r8s9-t0u1v2w3x4y5",
+            "colId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "containerId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "name": "Write Off Loan",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/write-off?reason=Uncollectible debt",
+            "method": "POST",
+            "sortNum": 100000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "reason",
+                    "value": "Uncollectible debt",
+                    "isPath": false
+                }
+            ],
+            "tests": []
+        },
+        {
+            "_id": "k1l2m3n4-o5p6-q7r8-s9t0-u1v2w3x4y5z6",
+            "colId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "containerId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "name": "Close Loan",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/close",
+            "method": "POST",
+            "sortNum": 110000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "l2m3n4o5-p6q7-r8s9-t0u1-v2w3x4y5z6a7",
+            "colId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "containerId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "name": "Get Repayment Schedule",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/schedule",
+            "method": "GET",
+            "sortNum": 120000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "m3n4o5p6-q7r8-s9t0-u1v2-w3x4y5z6a7b8",
+            "colId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "containerId": "1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p",
+            "name": "Recalculate Loan Schedule",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/recalculate-schedule",
+            "method": "POST",
+            "sortNum": 130000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "n4o5p6q7-r8s9-t0u1-v2w3-x4y5z6a7b8c9",
+            "colId": "2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q",
+            "containerId": "2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q",
+            "name": "Generate Offers",
+            "url": "http://localhost:8080/api/v1/offers/generate",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"customerId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"age\": 35,\n  \"creditScore\": 750,\n  \"monthlyIncome\": 5000,\n  \"employmentStatus\": \"EMPLOYED\",\n  \"customerTags\": [\"PREMIUM\", \"LOW_RISK\"],\n  \"requestedAmount\": 10000,\n  \"preferredTerm\": 365,\n  \"preferredPaymentFrequency\": \"MONTHLY\"\n}",
+                "form": []
+            },
+            "tests": []
+        },
+        {
+            "_id": "o5p6q7r8-s9t0-u1v2-w3x4-y5z6a7b8c9d0",
+            "colId": "2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q",
+            "containerId": "2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q",
+            "name": "Get Customer Offers",
+            "url": "http://localhost:8080/api/v1/offers/customer/123e4567-e89b-12d3-a456-426614174000",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "p6q7r8s9-t0u1-v2w3-x4y5-z6a7b8c9d0e1",
+            "colId": "2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q",
+            "containerId": "2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q",
+            "name": "Accept Offer",
+            "url": "http://localhost:8080/api/v1/offers/accept",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"customerId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"offerId\": \"123e4567-e89b-12d3-a456-426614174003\",\n  \"preferredDisbursementDate\": \"2025-03-01\"\n}",
+                "form": []
+            },
+            "tests": []
+        },
+        {
+            "_id": "q7r8s9t0-u1v2-w3x4-y5z6-a7b8c9d0e1f2",
+            "colId": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "containerId": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "name": "Create Transaction",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/transactions",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "params": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"type\": \"REPAYMENT\",\n  \"transactionDate\": \"2025-03-15T10:00:00\",\n  \"amount\": 500,\n  \"principalPortion\": 400,\n  \"interestPortion\": 100,\n  \"feePortion\": 0,\n  \"penaltyPortion\": 0,\n  \"notes\": \"Regular monthly payment\",\n  \"idempotencyKey\": \"payment-123456789\"\n}",
+                "form": []
+            },
+            "tests": []
+        },
+        {
+            "_id": "r8s9t0u1-v2w3-x4y5-z6a7-b8c9d0e1f2g3",
+            "colId": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "containerId": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "name": "Reverse Transaction",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/transactions/123e4567-e89b-12d3-a456-426614174004/reverse?notes=Payment reversal due to error",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "notes",
+                    "value": "Payment reversal due to error",
+                    "isPath": false
+                }
+            ],
+            "tests": []
+        },
+        {
+            "_id": "s9t0u1v2-w3x4-y5z6-a7b8-c9d0e1f2g3h4",
+            "colId": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "containerId": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "name": "Get Transaction by ID",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/transactions/123e4567-e89b-12d3-a456-426614174004",
+            "method": "GET",
+            "sortNum": 30000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "t0u1v2w3-x4y5-z6a7-b8c9-d0e1f2g3h4i5",
+            "colId": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "containerId": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "name": "Get Transactions by Type",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/transactions/type/REPAYMENT",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "u1v2w3x4-y5z6-a7b8-c9d0-e1f2g3h4i5j6",
+            "colId": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "containerId": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "name": "Get Transactions by Date Range",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/transactions/date-range?startDate=2025-03-01T00:00:00&endDate=2025-03-31T23:59:59",
+            "method": "GET",
+            "sortNum": 50000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "startDate",
+                    "value": "2025-03-01T00:00:00",
+                    "isPath": false
+                },
+                {
+                    "name": "endDate",
+                    "value": "2025-03-31T23:59:59",
+                    "isPath": false
+                }
+            ],
+            "tests": []
+        },
+        {
+            "_id": "v2w3x4y5-z6a7-b8c9-d0e1-f2g3h4i5j6k7",
+            "colId": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "containerId": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "name": "Get Transactions by Repayment ID",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/transactions/repayment/123e4567-e89b-12d3-a456-426614174005",
+            "method": "GET",
+            "sortNum": 60000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [],
+            "tests": []
+        },
+        {
+            "_id": "w3x4y5z6-a7b8-c9d0-e1f2-g3h4i5j6k7l8",
+            "colId": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "containerId": "3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r",
+            "name": "Get Transaction History",
+            "url": "http://localhost:8080/api/v1/loans/123e4567-e89b-12d3-a456-426614174000/transactions?page=0&size=20&startDate=2025-03-01T00:00:00&endDate=2025-03-31T23:59:59&sortField=transactionDate&sortDirection=desc",
+            "method": "GET",
+            "sortNum": 70000,
+            "created": "2025-02-27T07:02:37.000Z",
+            "modified": "2025-02-27T07:02:37.000Z",
+            "headers": [],
+            "params": [
+                {
+                    "name": "page",
+                    "value": "0",
+                    "isPath": false
+                },
+                {
+                    "name": "size",
+                    "value": "20",
+                    "isPath": false
+                },
+                {
+                    "name": "startDate",
+                    "value": "2025-03-01T00:00:00",
+                    "isPath": false
+                },
+                {
+                    "name": "endDate",
+                    "value": "2025-03-31T23:59:59",
+                    "isPath": false
+                },
+                {
+                    "name": "sortField",
+                    "value": "transactionDate",
+                    "isPath": false
+                },
+                {
+                    "name": "sortDirection",
+                    "value": "desc",
+                    "isPath": false
+                }
+            ],
+            "tests": []
+        }
+    ]
+}
