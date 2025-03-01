@@ -11,12 +11,7 @@ import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -159,7 +154,7 @@ class LoanOfferServiceTest {
         void testGetActiveOffersForCustomer() {
                 // Set up mocks
                 when(offerRepository.findByCustomerIdAndStatus(customerId, OfferStatus.ACTIVE))
-                                .thenReturn(Arrays.asList(offer));
+                                .thenReturn(Collections.singletonList(offer));
 
                 // Call the service method
                 List<LoanOfferDto> offers = loanOfferService.getActiveOffersForCustomer(customerId);
@@ -196,7 +191,7 @@ class LoanOfferServiceTest {
         void testInvalidateOffers() {
                 // Set up mocks
                 when(offerRepository.findByCustomerIdAndStatus(customerId, OfferStatus.ACTIVE))
-                                .thenReturn(Arrays.asList(offer));
+                                .thenReturn(Collections.singletonList(offer));
 
                 // Call the service method
                 loanOfferService.invalidateOffers(customerId, OfferInvalidationReason.OFFER_SELECTED);
@@ -213,9 +208,7 @@ class LoanOfferServiceTest {
                 when(loanOfferConfig.getMaxActiveOffers()).thenReturn(5); // Max is 5
 
                 // Call the service method and verify exception is thrown
-                LoanProcessingException exception = assertThrows(LoanProcessingException.class, () -> {
-                        loanOfferService.generateOffersForCustomer(customerProfile);
-                });
+                LoanProcessingException exception = assertThrows(LoanProcessingException.class, () -> loanOfferService.generateOffersForCustomer(customerProfile));
 
                 // Verify exception details
                 assertEquals(ErrorCode.MAX_ACTIVE_OFFERS_EXCEEDED, exception.getErrorCode());

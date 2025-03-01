@@ -3,7 +3,6 @@ package com.kifiya.assetfinance.loan.service.impl;
 import java.math.BigDecimal;
 import java.time.*;
 import java.util.*;
-import java.util.stream.Collectors;
 
 import com.kifiya.assetfinance.loan.model.LoanTransaction;
 import org.springframework.stereotype.Service;
@@ -98,9 +97,8 @@ public class LoanServiceImpl implements LoanService {
 
 		// Get product name
 		var product = loanProductConfig.getProductById(loan.getProductId());
-		String productName = product != null ? product.getName() : "Unknown Product";
 
-		return convertToLoanDetailsDto(loan, productName);
+		return convertToLoanDetailsDto(loan, product.getName());
 	}
 
 	@Override
@@ -179,7 +177,7 @@ public class LoanServiceImpl implements LoanService {
 		// Get outstanding repayments sorted by due date
 		List<Repayment> outstandingRepayments = loan.getRepaymentSchedule().stream()
 				.filter(r -> r.getStatus() != RepaymentStatus.PAID && r.getStatus() != RepaymentStatus.WAIVED)
-				.sorted(Comparator.comparing(Repayment::getDueDate)).collect(Collectors.toList());
+				.sorted(Comparator.comparing(Repayment::getDueDate)).toList();
 
 		if (outstandingRepayments.isEmpty()) {
 			throw new LoanProcessingException("No outstanding repayments found for this loan",
@@ -412,7 +410,7 @@ public class LoanServiceImpl implements LoanService {
 			var product = loanProductConfig.getProductById(loan.getProductId());
 			String productName = product != null ? product.getName() : "Unknown Product";
 			return convertToLoanDetailsDto(loan, productName);
-		}).collect(Collectors.toList());
+		}).toList();
 	}
 
 	@Override
@@ -423,7 +421,7 @@ public class LoanServiceImpl implements LoanService {
 			var product = loanProductConfig.getProductById(loan.getProductId());
 			String productName = product != null ? product.getName() : "Unknown Product";
 			return convertToLoanDetailsDto(loan, productName);
-		}).collect(Collectors.toList());
+		}).toList();
 	}
 
 	@Override
@@ -512,7 +510,7 @@ public class LoanServiceImpl implements LoanService {
 
 		// Sort by installment number
 		List<Repayment> sortedSchedule = schedule.stream().sorted(Comparator.comparing(Repayment::getInstallmentNumber))
-				.collect(Collectors.toList());
+				.toList();
 
 		// Update due dates
 		LocalDate currentDueDate = newDisbursementDate.plusDays(30);
