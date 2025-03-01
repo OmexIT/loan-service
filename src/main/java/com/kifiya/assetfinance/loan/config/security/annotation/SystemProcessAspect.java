@@ -1,4 +1,4 @@
-package com.kifiya.assetfinance.common.system;
+package com.kifiya.assetfinance.loan.config.security.annotation;
 
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -20,7 +20,7 @@ import java.util.List;
 @Component
 public class SystemProcessAspect {
 
-	@Around("@annotation(SystemProcess)")
+	@Around("@annotation(com.kifiya.assetfinance.loan.config.security.annotation.SystemProcess)")
 	public Object authenticateSystemProcessIfRequired(final ProceedingJoinPoint joinPoint) throws Throwable {
 		log.debug("Authenticating System Process if no Authentication is present in the SecurityContextHolder");
 
@@ -29,11 +29,11 @@ public class SystemProcessAspect {
 
 		List<SimpleGrantedAuthority> authorities = Collections.singletonList(new SimpleGrantedAuthority("ROLE_SYSTEM"));
 
-		UserDetails systemUser = new User("system", "", authorities);
-		// Create an authentication object for the system user
+		UserDetails systemUser = new User("annotation", "", authorities);
+		// Create an authentication object for the annotation user
 		Authentication authentication = new UsernamePasswordAuthenticationToken(systemUser, null, authorities);
 
-		log.debug("Created system auth otp: [{}]", authentication);
+		log.debug("Created annotation auth otp: [{}]", authentication);
 
 		SecurityContextHolder.getContext().setAuthentication(authentication);
 		log.debug("System auth otp set the as the SecurityContextHolder authentication.");

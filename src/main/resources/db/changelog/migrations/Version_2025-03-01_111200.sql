@@ -1,5 +1,5 @@
 --liquibase formatted sql
---changeset system:add-audit-columns
+--changeset annotation:add-audit-columns
 -- Add audit columns to loans table
 ALTER TABLE
     loans ADD COLUMN created_by VARCHAR(255),
@@ -50,38 +50,38 @@ ALTER TABLE
 UPDATE
     loans
 SET
-    created_by = 'system',
+    created_by = 'annotation',
     created_on = CURRENT_TIMESTAMP,
-    last_modified_by = 'system',
+    last_modified_by = 'annotation',
     last_modified_on = CURRENT_TIMESTAMP;
 
 UPDATE
     loan_charges
 SET
-    created_by = 'system',
+    created_by = 'annotation',
     created_on = CURRENT_TIMESTAMP,
-    last_modified_by = 'system',
+    last_modified_by = 'annotation',
     last_modified_on = CURRENT_TIMESTAMP;
 
 UPDATE
     loan_repayment
 SET
-    created_by = 'system',
+    created_by = 'annotation',
     created_on = CURRENT_TIMESTAMP,
-    last_modified_by = 'system',
+    last_modified_by = 'annotation',
     last_modified_on = CURRENT_TIMESTAMP;
 
 UPDATE
     loan_offers
 SET
-    created_by = 'system',
+    created_by = 'annotation',
     created_on = CURRENT_TIMESTAMP,
-    last_modified_by = 'system',
+    last_modified_by = 'annotation',
     last_modified_on = CURRENT_TIMESTAMP;
 
 UPDATE
     interest_calculation_records
 SET
-    created_by = 'system',
-    last_modified_by = 'system',
+    created_by = 'annotation',
+    last_modified_by = 'annotation',
     last_modified_on = CURRENT_TIMESTAMP;

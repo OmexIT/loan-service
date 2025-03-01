@@ -134,7 +134,7 @@ public class LoanOfferServiceImpl implements LoanOfferService {
 				.termInDays(calculateTermInDays(offer.getNumberOfInstallments(), offer.getPaymentFrequency()))
 				.preferredDisbursementDate(acceptanceDetails.getPreferredDisbursementDate())
 				// Copy eligibility information from the customer profile
-				.age(null) // These would come from a customer service in a real system
+				.age(null) // These would come from a customer service in a real annotation
 				.creditScore(null).monthlyIncome(null).employmentStatus(null).customerTags(null)
 				// Set flag to indicate this application is from an offer acceptance
 				.fromOfferAcceptance(true).build();

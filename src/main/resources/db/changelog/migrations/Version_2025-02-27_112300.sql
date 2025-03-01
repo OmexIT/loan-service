@@ -1,5 +1,5 @@
 --liquibase formatted sql
---changeset system:initial-schema
+--changeset annotation:initial-schema
 -- Loans table
 CREATE
     TABLE

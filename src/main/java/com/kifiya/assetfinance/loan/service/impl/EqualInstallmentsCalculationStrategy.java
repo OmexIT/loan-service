@@ -99,7 +99,7 @@ public class EqualInstallmentsCalculationStrategy implements RepaymentCalculatio
 		}
 
 		// For simplicity, we'll just use the preferred frequency
-		// In a real system, you'd validate against supported frequencies
+		// In a real annotation, you'd validate against supported frequencies
 		return preferredFrequency;
 	}
 
@@ -214,7 +214,8 @@ public class EqualInstallmentsCalculationStrategy implements RepaymentCalculatio
 	 * Determine service fee based on customer profile and product
 	 */
 	private BigDecimal determineServiceFee(CustomerProfileDto profile, LoanProduct product) {
-		// In a real system, this might be based on customer risk profile, credit score,
+		// In a real annotation, this might be based on customer risk profile, credit
+		// score,
 		// etc.
 		// For simplicity, we'll use a fixed percentage
 		return BigDecimal.valueOf(3); // 3%

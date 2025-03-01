@@ -3,7 +3,7 @@ package com.kifiya.assetfinance.loan.task;
 import java.time.LocalDate;
 import java.util.List;
 
-import com.kifiya.assetfinance.common.system.SystemProcess;
+import com.kifiya.assetfinance.loan.config.security.annotation.SystemProcess;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 

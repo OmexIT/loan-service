@@ -128,7 +128,7 @@ public class LoanFactory {
 	 * @return The normalized interest rate
 	 */
 	private BigDecimal convertInterestRate(LoanProduct product) {
-		// This is a simplified version - in a real system, you'd need more
+		// This is a simplified version - in a real annotation, you'd need more
 		// complex conversion logic based on compounding frequency
 		return product.getInterestRate().getRate();
 	}
