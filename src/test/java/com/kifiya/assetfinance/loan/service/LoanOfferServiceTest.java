@@ -45,7 +45,7 @@ import com.kifiya.assetfinance.loan.repository.LoanOfferRepository;
 import com.kifiya.assetfinance.loan.service.impl.LoanOfferServiceImpl;
 
 @ExtendWith(MockitoExtension.class)
-public class LoanOfferServiceTest {
+class LoanOfferServiceTest {
 
 	@Mock
 	private LoanOfferRepository offerRepository;
