@@ -18,19 +18,28 @@ public class AuditorConfig {
 
 	/**
 	 * Provides an AuditorAware implementation that gets the current user from the
-	 * security context. If no user is authenticated, it returns "system" as the
-	 * default user.
+	 * security context. Throws an exception if no user is authenticated.
 	 *
 	 * @return An AuditorAware implementation
+	 * @throws IllegalStateException
+	 *             if no user is authenticated
 	 */
 	@Bean
 	public AuditorAware<String> auditorProvider() {
-		return () -> Optional.ofNullable(SecurityContextHolder.getContext().getAuthentication())
-				.filter(Authentication::isAuthenticated).map(authentication -> {
-					if (authentication.getPrincipal() instanceof UserDetails) {
-						return ((UserDetails) authentication.getPrincipal()).getUsername();
-					}
-					return authentication.getName();
-				}).or(() -> Optional.of("system"));
+		return () -> {
+			Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+			if (authentication == null || !authentication.isAuthenticated()) {
+				throw new IllegalStateException("No authenticated user found");
+			}
+			String username;
+			if (authentication.getPrincipal() instanceof UserDetails userDetails) {
+				username = userDetails.getUsername();
+			} else {
+				username = authentication.getName();
+			}
+
+			return Optional.of(username);
+		};
 	}
 }

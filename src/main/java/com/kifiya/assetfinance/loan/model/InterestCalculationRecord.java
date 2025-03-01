@@ -4,19 +4,16 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
+import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 
 import com.kifiya.assetfinance.common.model.Auditable;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 /**
  * Entity representing an interest calculation record
  */
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Builder(toBuilder = true)
 @NoArgsConstructor

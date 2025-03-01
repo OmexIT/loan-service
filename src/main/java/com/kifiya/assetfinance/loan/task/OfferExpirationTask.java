@@ -3,6 +3,7 @@ package com.kifiya.assetfinance.loan.task;
 import java.time.LocalDate;
 import java.util.List;
 
+import com.kifiya.assetfinance.common.system.SystemProcess;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -28,6 +29,7 @@ public class OfferExpirationTask {
 	 * automatically remove expired offers from Redis, but we still need to update
 	 * the status of offers in the database
 	 */
+	@SystemProcess
 	@Scheduled(cron = "0 0 * * * *") // Every hour
 	public void expireOffers() {
 		log.info("Running offer expiration task");
