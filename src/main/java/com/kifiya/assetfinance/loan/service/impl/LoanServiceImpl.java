@@ -142,13 +142,8 @@ public class LoanServiceImpl implements LoanService {
 		// Create disbursement transaction
 		LoanTransaction transaction = LoanTransaction.builder().id(UUID.randomUUID()).loanId(loan.getId())
 				.type(TransactionType.DISBURSEMENT).transactionDate(disbursementDate).amount(loan.getPrincipal())
-				.principalPortion(loan.getPrincipal()).notes("Loan disbursement").createdAt(Instant.now())
-				.outstandingPrincipal(loan.getPrincipal()).outstandingInterest(BigDecimal.ZERO).createdBy("SYSTEM") // TODO:
-																													// get
-																													// from
-																													// security
-																													// context
-				.build();
+				.principalPortion(loan.getPrincipal()).notes("Loan disbursement")
+				.outstandingPrincipal(loan.getPrincipal()).outstandingInterest(BigDecimal.ZERO).build();
 		transaction.initialize();
 
 		// Update status
@@ -568,7 +563,7 @@ public class LoanServiceImpl implements LoanService {
 						.type(TransactionType.CHARGE_APPLIED).transactionDate(Instant.now()).amount(charge.getAmount())
 						.feePortion(charge.getAmount()).outstandingPrincipal(currentOutstandingPrincipal)
 						.outstandingInterest(currentOutstandingInterest).outstandingFees(currentOutstandingFees)
-						.outstandingPenalties(currentOutstandingPenalties).createdBy("SYSTEM").createdAt(Instant.now())
+						.outstandingPenalties(currentOutstandingPenalties)
 						.notes("Applied disbursement charge: " + charge.getName()).build();
 
 				chargeTransaction.initialize();

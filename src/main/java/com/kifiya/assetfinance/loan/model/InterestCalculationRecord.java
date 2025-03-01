@@ -42,21 +42,21 @@ public class InterestCalculationRecord extends Auditable<String> {
 	 * Create a new interest calculation record
 	 * 
 	 * @param loanId
-	 *                          The loan ID
+	 *            The loan ID
 	 * @param calculationDate
-	 *                          The calculation date
+	 *            The calculation date
 	 * @param fromDate
-	 *                          The from date
+	 *            The from date
 	 * @param toDate
-	 *                          The to date
+	 *            The to date
 	 * @param principalAmount
-	 *                          The principal amount
+	 *            The principal amount
 	 * @param interestRate
-	 *                          The interest rate
+	 *            The interest rate
 	 * @param interestAmount
-	 *                          The interest amount
+	 *            The interest amount
 	 * @param calculationMethod
-	 *                          The calculation method
+	 *            The calculation method
 	 * @return The interest calculation record
 	 */
 	public static InterestCalculationRecord create(UUID loanId, LocalDate calculationDate, LocalDate fromDate,
@@ -71,7 +71,7 @@ public class InterestCalculationRecord extends Auditable<String> {
 	 * Mark the record as posted
 	 * 
 	 * @param transactionId
-	 *                      The transaction ID
+	 *            The transaction ID
 	 */
 	public void markAsPosted(UUID transactionId) {
 		this.posted = true;

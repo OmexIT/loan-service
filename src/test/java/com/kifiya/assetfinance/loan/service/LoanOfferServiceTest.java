@@ -102,8 +102,7 @@ public class LoanOfferServiceTest {
 				.totalCost(new BigDecimal("1100")).totalInterest(new BigDecimal("90")).totalFees(new BigDecimal("10"))
 				.repaymentAmount(new BigDecimal("183.33")).numberOfInstallments(6).paymentFrequency("MONTHLY")
 				.interestRate("3%").serviceFee("1%").paymentStartDate(LocalDate.now().plusDays(30))
-				.createdDate(LocalDate.now()).expiryDate(LocalDate.now().plusDays(1)).status(OfferStatus.ACTIVE)
-				.build();
+				.expiryDate(LocalDate.now().plusDays(1)).status(OfferStatus.ACTIVE).build();
 
 		// Set up offer DTO
 		offerDto = LoanOfferDto.builder().offerId(offerId).productId(productId).planName("Test Product")

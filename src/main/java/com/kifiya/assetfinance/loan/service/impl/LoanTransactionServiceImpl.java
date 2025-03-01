@@ -69,9 +69,7 @@ public class LoanTransactionServiceImpl implements LoanTransactionService {
 							request.getTransactionDate() != null ? request.getTransactionDate() : Instant.now())
 					.amount(request.getAmount()).principalPortion(request.getPrincipalPortion())
 					.interestPortion(request.getInterestPortion()).feePortion(request.getFeePortion())
-					.penaltyPortion(request.getPenaltyPortion()).notes(request.getNotes()).createdAt(Instant.now())
-					.createdBy("SYSTEM") // TODO: get from security context
-					.build();
+					.penaltyPortion(request.getPenaltyPortion()).notes(request.getNotes()).build();
 
 			// Initialize transaction with default values
 			transaction.initialize();
@@ -142,7 +140,6 @@ public class LoanTransactionServiceImpl implements LoanTransactionService {
 					.type(TransactionType.REVERSAL).transactionDate(Instant.now()).amount(originalTx.getAmount())
 					.principalPortion(originalTx.getPrincipalPortion()).interestPortion(originalTx.getInterestPortion())
 					.feePortion(originalTx.getFeePortion()).penaltyPortion(originalTx.getPenaltyPortion()).notes(notes)
-					.createdAt(Instant.now()).createdBy("SYSTEM") // In a real system, get from security context
 					.build();
 
 			// Initialize transaction with default values
@@ -154,8 +151,6 @@ public class LoanTransactionServiceImpl implements LoanTransactionService {
 			// Mark original transaction as reversed
 			originalTx.setReversed(true);
 			originalTx.setReversalTransactionId(reversalTx.getId());
-			originalTx.setLastModifiedAt(Instant.now());
-			originalTx.setLastModifiedBy("SYSTEM"); // In a real system, get from security context
 
 			// Restore payment schedule
 			scheduleSynchronizationService.restoreSchedule(loan, reversalTx, originalTx);

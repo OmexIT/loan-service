@@ -152,17 +152,17 @@ public class Repayment extends Auditable<String> {
 	 * Applies a payment to this installment
 	 * 
 	 * @param amount
-	 *                        the total payment amount
+	 *            the total payment amount
 	 * @param paymentDate
-	 *                        the payment date
+	 *            the payment date
 	 * @param principalAmount
-	 *                        the principal portion
+	 *            the principal portion
 	 * @param interestAmount
-	 *                        the interest portion
+	 *            the interest portion
 	 * @param feeAmount
-	 *                        the fee portion
+	 *            the fee portion
 	 * @param penaltyAmount
-	 *                        the penalty portion
+	 *            the penalty portion
 	 * @return the remaining amount after applying to this installment
 	 */
 	public BigDecimal applyPayment(BigDecimal amount, LocalDate paymentDate, BigDecimal principalAmount,

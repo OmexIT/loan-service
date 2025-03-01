@@ -197,7 +197,7 @@ public class LoanOfferServiceImpl implements LoanOfferService {
 				.serviceFee(formatPercentage(result.getServiceFeePercentage()))
 				.interestRate(formatPercentage(result.getInterestRatePercentage()))
 				.paymentStartDate(result.getPaymentStartDate()).principalAmount(result.getPrincipalAmount())
-				.totalInterest(result.getTotalInterest()).totalFees(result.getTotalFees()).createdDate(LocalDate.now())
+				.totalInterest(result.getTotalInterest()).totalFees(result.getTotalFees())
 				.expiryDate(LocalDate.now().plusDays(1)) // 24 hours validity
 				.status(OfferStatus.ACTIVE).build();
 	}
