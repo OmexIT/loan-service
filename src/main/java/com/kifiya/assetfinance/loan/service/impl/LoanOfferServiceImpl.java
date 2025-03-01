@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
@@ -97,10 +96,10 @@ public class LoanOfferServiceImpl implements LoanOfferService {
 					offerRepository.save(offer);
 
 					return offer;
-				}).filter(Objects::nonNull).collect(Collectors.toList());
+				}).filter(Objects::nonNull).toList();
 
 		// Convert to DTOs
-		return offers.stream().map(this::convertToDto).collect(Collectors.toList());
+		return offers.stream().map(this::convertToDto).toList();
 	}
 
 	@Override
@@ -108,7 +107,7 @@ public class LoanOfferServiceImpl implements LoanOfferService {
 		log.debug("Getting active offers for customer: {}", customerId);
 
 		List<LoanOffer> activeOffers = offerRepository.findByCustomerIdAndStatus(customerId, OfferStatus.ACTIVE);
-		return activeOffers.stream().map(this::convertToDto).collect(Collectors.toList());
+		return activeOffers.stream().map(this::convertToDto).toList();
 	}
 
 	@Override
@@ -162,8 +161,7 @@ public class LoanOfferServiceImpl implements LoanOfferService {
 				case CUSTOMER_REJECTED :
 					newStatus = OfferStatus.REJECTED;
 					break;
-				case EXPIRED :
-				case PRODUCT_UNAVAILABLE :
+				case EXPIRED, PRODUCT_UNAVAILABLE :
 				default :
 					newStatus = OfferStatus.EXPIRED;
 					break;
