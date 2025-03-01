@@ -1,6 +1,5 @@
 package com.kifiya.assetfinance.common.model;
 
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.data.annotation.CreatedBy;
@@ -12,7 +11,7 @@ import org.springframework.data.relational.core.mapping.Column;
 import java.time.Instant;
 
 @Getter
-@Setter(AccessLevel.PROTECTED)
+@Setter
 public class Auditable<U> {
 	@Column("created_by")
 	@CreatedBy
