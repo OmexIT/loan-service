@@ -10,6 +10,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Version;
 import org.springframework.data.relational.core.mapping.Table;
 
+import com.kifiya.assetfinance.common.model.Auditable;
 import com.kifiya.assetfinance.loan.enums.OfferStatus;
 
 import lombok.AllArgsConstructor;
@@ -26,7 +27,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table("loan_offers")
-public class LoanOffer implements Serializable {
+public class LoanOffer extends Auditable<String> implements Serializable {
 	@Serial
 	private static final long serialVersionUID = 1L;
 
@@ -46,7 +47,7 @@ public class LoanOffer implements Serializable {
 	private String serviceFee;
 	private String interestRate;
 	private LocalDate paymentStartDate;
-	private LocalDate createdDate;
+	// createdDate is now provided by Auditable<String> as createdOn
 	private LocalDate expiryDate;
 	private OfferStatus status;
 

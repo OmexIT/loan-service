@@ -10,6 +10,7 @@ import org.springframework.data.annotation.Transient;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
+import com.kifiya.assetfinance.common.model.Auditable;
 import com.kifiya.assetfinance.loan.enums.RepaymentStatus;
 
 import lombok.AllArgsConstructor;
@@ -26,7 +27,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Table("loan_repayment")
 @Builder(toBuilder = true)
-public class Repayment {
+public class Repayment extends Auditable<String> {
 	@Id
 	private UUID id;
 
@@ -151,17 +152,17 @@ public class Repayment {
 	 * Applies a payment to this installment
 	 * 
 	 * @param amount
-	 *            the total payment amount
+	 *                        the total payment amount
 	 * @param paymentDate
-	 *            the payment date
+	 *                        the payment date
 	 * @param principalAmount
-	 *            the principal portion
+	 *                        the principal portion
 	 * @param interestAmount
-	 *            the interest portion
+	 *                        the interest portion
 	 * @param feeAmount
-	 *            the fee portion
+	 *                        the fee portion
 	 * @param penaltyAmount
-	 *            the penalty portion
+	 *                        the penalty portion
 	 * @return the remaining amount after applying to this installment
 	 */
 	public BigDecimal applyPayment(BigDecimal amount, LocalDate paymentDate, BigDecimal principalAmount,

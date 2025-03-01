@@ -2,3 +2,6 @@ databaseChangeLog:
   - include:
       file: migrations/Version_2025-02-27_112300.sql
       relativeToChangelogFile: true
+  - include:
+      file: migrations/Version_2025-03-01_111200.sql
+      relativeToChangelogFile: true

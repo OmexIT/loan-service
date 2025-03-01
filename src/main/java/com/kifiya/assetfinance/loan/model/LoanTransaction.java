@@ -7,15 +7,12 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-import org.springframework.data.annotation.CreatedBy;
-import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.annotation.LastModifiedBy;
-import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.MappedCollection;
 import org.springframework.data.relational.core.mapping.Table;
 
+import com.kifiya.assetfinance.common.model.Auditable;
 import com.kifiya.assetfinance.loan.enums.TransactionType;
 
 import lombok.*;
@@ -30,7 +27,7 @@ import lombok.*;
 @AllArgsConstructor
 @Table("loan_transactions")
 @Builder(toBuilder = true)
-public class LoanTransaction {
+public class LoanTransaction extends Auditable<String> {
 	@Id
 	private UUID id;
 	private UUID loanId;
@@ -80,22 +77,7 @@ public class LoanTransaction {
 	@Builder.Default
 	private Set<AffectedRepayment> affectedRepayments = new HashSet<>();
 
-	// Audit fields
-	@CreatedDate
-	@Column("created_at")
-	private Instant createdAt;
-
-	@CreatedBy
-	@Column("created_by")
-	private String createdBy;
-
-	@LastModifiedDate
-	@Column("last_modified_at")
-	private Instant lastModifiedAt;
-
-	@LastModifiedBy
-	@Column("last_modified_by")
-	private String lastModifiedBy;
+	// Audit fields are now provided by Auditable<String>
 
 	public Set<UUID> getAffectedRepaymentIds() {
 		return affectedRepayments.stream().map(AffectedRepayment::getRepaymentId).collect(Collectors.toSet());

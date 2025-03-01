@@ -8,6 +8,7 @@ import org.springframework.data.annotation.Transient;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
+import com.kifiya.assetfinance.common.model.Auditable;
 import com.kifiya.assetfinance.loan.enums.ChargeCalculationMethod;
 import com.kifiya.assetfinance.loan.enums.ChargeTime;
 
@@ -21,7 +22,7 @@ import lombok.*;
 @AllArgsConstructor
 @Table("loan_charges")
 @Builder(toBuilder = true)
-public class LoanCharge {
+public class LoanCharge extends Auditable<String> {
 	@Id
 	private UUID id;
 	private UUID loanId;

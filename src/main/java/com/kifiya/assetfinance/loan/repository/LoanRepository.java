@@ -101,6 +101,13 @@ public interface LoanRepository extends CrudRepository<Loan, UUID> {
 	List<Loan> findByRepaymentDueDateBeforeAndStatus(@Param("date") LocalDate date, @Param("status") String status);
 
 	/**
+	 * Find loans with maturity date before a specific date and having a specific
+	 * status
+	 */
+	@Query("SELECT * FROM loans WHERE maturity_date < :date AND status = :status")
+	List<Loan> findByMaturityDateBeforeAndStatus(@Param("date") LocalDate date, @Param("status") String status);
+
+	/**
 	 * Find a loan's latest transaction
 	 */
 	@Query("""

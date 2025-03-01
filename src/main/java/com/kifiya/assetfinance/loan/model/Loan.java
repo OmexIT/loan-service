@@ -15,6 +15,7 @@ import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.MappedCollection;
 import org.springframework.data.relational.core.mapping.Table;
 
+import com.kifiya.assetfinance.common.model.Auditable;
 import com.kifiya.assetfinance.loan.enums.LoanStatus;
 import com.kifiya.assetfinance.loan.enums.RepaymentStatus;
 
@@ -32,7 +33,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Table("loans")
 @Builder(toBuilder = true)
-public class Loan {
+public class Loan extends Auditable<String> {
 	// Identity
 	@Id
 	private UUID id;
@@ -132,9 +133,6 @@ public class Loan {
 	private Integer currentScheduleVersion;
 
 	// Security fields
-	@Transient
-	private String createdBy;
-
 	@Transient
 	private String department;
 
