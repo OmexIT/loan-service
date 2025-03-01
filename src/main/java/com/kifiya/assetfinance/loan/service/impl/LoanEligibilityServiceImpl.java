@@ -29,26 +29,45 @@ public class LoanEligibilityServiceImpl implements LoanEligibilityService {
 
 	@Override
 	public boolean checkEligibility(LoanApplicationDto application, LoanProduct product) {
+		log.debug("Checking eligibility for loan application, customer: {}, product: {}",
+				application.getCustomerId(), product.getProductId());
+
 		// Check age eligibility
 		if (product.getMinimumAge() != null
 				&& (application.getAge() == null || application.getAge() < product.getMinimumAge())) {
+			log.info(
+					"Customer {} is not eligible for product {} due to minimum age requirement. Required: {}, Actual: {}",
+					application.getCustomerId(), product.getProductId(), product.getMinimumAge(),
+					application.getAge() != null ? application.getAge() : "Not provided");
 			return false;
 		}
 
 		if (product.getMaximumAge() != null
 				&& (application.getAge() == null || application.getAge() > product.getMaximumAge())) {
+			log.info(
+					"Customer {} is not eligible for product {} due to maximum age requirement. Required: <= {}, Actual: {}",
+					application.getCustomerId(), product.getProductId(), product.getMaximumAge(),
+					application.getAge() != null ? application.getAge() : "Not provided");
 			return false;
 		}
 
 		// Check credit score
 		if (product.getMinimumCreditScore() != null && (application.getCreditScore() == null
 				|| application.getCreditScore() < product.getMinimumCreditScore())) {
+			log.info(
+					"Customer {} is not eligible for product {} due to credit score requirement. Required: >= {}, Actual: {}",
+					application.getCustomerId(), product.getProductId(), product.getMinimumCreditScore(),
+					application.getCreditScore() != null ? application.getCreditScore() : "Not provided");
 			return false;
 		}
 
 		// Check monthly income
 		if (product.getMinimumMonthlyIncome() != null && (application.getMonthlyIncome() == null
 				|| application.getMonthlyIncome().compareTo(product.getMinimumMonthlyIncome()) < 0)) {
+			log.info(
+					"Customer {} is not eligible for product {} due to monthly income requirement. Required: >= {}, Actual: {}",
+					application.getCustomerId(), product.getProductId(), product.getMinimumMonthlyIncome(),
+					application.getMonthlyIncome() != null ? application.getMonthlyIncome() : "Not provided");
 			return false;
 		}
 
@@ -56,6 +75,10 @@ public class LoanEligibilityServiceImpl implements LoanEligibilityService {
 		if (product.getEligibleEmploymentStatuses() != null && !product.getEligibleEmploymentStatuses().isEmpty()
 				&& (application.getEmploymentStatus() == null
 						|| !product.getEligibleEmploymentStatuses().contains(application.getEmploymentStatus()))) {
+			log.info(
+					"Customer {} is not eligible for product {} due to employment status requirement. Required: one of {}, Actual: {}",
+					application.getCustomerId(), product.getProductId(), product.getEligibleEmploymentStatuses(),
+					application.getEmploymentStatus() != null ? application.getEmploymentStatus() : "Not provided");
 			return false;
 		}
 
@@ -67,11 +90,16 @@ public class LoanEligibilityServiceImpl implements LoanEligibilityService {
 			// If customer has no tags or none of the required tags, they're not eligible
 			if (customerTags == null || customerTags.isEmpty()
 					|| customerTags.stream().noneMatch(product.getEligibilityTags()::contains)) {
+				log.info(
+						"Customer {} is not eligible for product {} due to eligibility tags requirement. Required: at least one of {}, Actual: {}",
+						application.getCustomerId(), product.getProductId(), product.getEligibilityTags(),
+						customerTags != null ? customerTags : "Not provided");
 				return false;
 			}
 		}
 
 		// All eligibility checks passed
+		log.debug("Customer {} is eligible for product {}", application.getCustomerId(), product.getProductId());
 		return true;
 	}
 
@@ -83,23 +111,39 @@ public class LoanEligibilityServiceImpl implements LoanEligibilityService {
 		// Check age eligibility
 		if (product.getMinimumAge() != null
 				&& (profile.getAge() == null || profile.getAge() < product.getMinimumAge())) {
+			log.info(
+					"Customer {} is not eligible for product {} due to minimum age requirement. Required: {}, Actual: {}",
+					profile.getCustomerId(), product.getProductId(), product.getMinimumAge(),
+					profile.getAge() != null ? profile.getAge() : "Not provided");
 			return false;
 		}
 
 		if (product.getMaximumAge() != null
 				&& (profile.getAge() == null || profile.getAge() > product.getMaximumAge())) {
+			log.info(
+					"Customer {} is not eligible for product {} due to maximum age requirement. Required: <= {}, Actual: {}",
+					profile.getCustomerId(), product.getProductId(), product.getMaximumAge(),
+					profile.getAge() != null ? profile.getAge() : "Not provided");
 			return false;
 		}
 
 		// Check credit score
 		if (product.getMinimumCreditScore() != null
 				&& (profile.getCreditScore() == null || profile.getCreditScore() < product.getMinimumCreditScore())) {
+			log.info(
+					"Customer {} is not eligible for product {} due to credit score requirement. Required: >= {}, Actual: {}",
+					profile.getCustomerId(), product.getProductId(), product.getMinimumCreditScore(),
+					profile.getCreditScore() != null ? profile.getCreditScore() : "Not provided");
 			return false;
 		}
 
 		// Check monthly income
 		if (product.getMinimumMonthlyIncome() != null && (profile.getMonthlyIncome() == null
 				|| profile.getMonthlyIncome().compareTo(product.getMinimumMonthlyIncome()) < 0)) {
+			log.info(
+					"Customer {} is not eligible for product {} due to monthly income requirement. Required: >= {}, Actual: {}",
+					profile.getCustomerId(), product.getProductId(), product.getMinimumMonthlyIncome(),
+					profile.getMonthlyIncome() != null ? profile.getMonthlyIncome() : "Not provided");
 			return false;
 		}
 
@@ -107,6 +151,10 @@ public class LoanEligibilityServiceImpl implements LoanEligibilityService {
 		if (product.getEligibleEmploymentStatuses() != null && !product.getEligibleEmploymentStatuses().isEmpty()
 				&& (profile.getEmploymentStatus() == null
 						|| !product.getEligibleEmploymentStatuses().contains(profile.getEmploymentStatus()))) {
+			log.info(
+					"Customer {} is not eligible for product {} due to employment status requirement. Required: one of {}, Actual: {}",
+					profile.getCustomerId(), product.getProductId(), product.getEligibleEmploymentStatuses(),
+					profile.getEmploymentStatus() != null ? profile.getEmploymentStatus() : "Not provided");
 			return false;
 		}
 
@@ -117,11 +165,16 @@ public class LoanEligibilityServiceImpl implements LoanEligibilityService {
 			// If customer has no tags or none of the required tags, they're not eligible
 			if (customerTags == null || customerTags.isEmpty()
 					|| customerTags.stream().noneMatch(product.getEligibilityTags()::contains)) {
+				log.info(
+						"Customer {} is not eligible for product {} due to eligibility tags requirement. Required: at least one of {}, Actual: {}",
+						profile.getCustomerId(), product.getProductId(), product.getEligibilityTags(),
+						customerTags != null ? customerTags : "Not provided");
 				return false;
 			}
 		}
 
 		// All eligibility checks passed
+		log.debug("Customer {} is eligible for product {}", profile.getCustomerId(), product.getProductId());
 		return true;
 	}
 

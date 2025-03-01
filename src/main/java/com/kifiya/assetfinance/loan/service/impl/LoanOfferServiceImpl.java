@@ -14,6 +14,7 @@ import com.kifiya.assetfinance.common.enums.ErrorCode;
 import com.kifiya.assetfinance.common.exception.ResourceNotFoundException;
 import com.kifiya.assetfinance.loan.config.LoanProductConfigProperties;
 import com.kifiya.assetfinance.loan.dto.CustomerProfileDto;
+import com.kifiya.assetfinance.loan.dto.EligibilityResultDto;
 import com.kifiya.assetfinance.loan.dto.LoanApplicationDto;
 import com.kifiya.assetfinance.loan.dto.LoanDetailsDto;
 import com.kifiya.assetfinance.loan.dto.LoanOfferCalculationResult;
@@ -67,6 +68,28 @@ public class LoanOfferServiceImpl implements LoanOfferService {
 
 		// Check eligibility for all products
 		Map<UUID, Boolean> eligibilityResults = eligibilityService.checkEligibilityForAllProducts(customerProfile);
+
+		// Log ineligibility reasons for products that customer is not eligible for
+		eligibilityResults.entrySet().stream().filter(entry -> !entry.getValue()) // Only ineligible products
+				.forEach(entry -> {
+					UUID productId = entry.getKey();
+					LoanProduct product = loanProductConfig.getProductById(productId);
+
+					if (product != null) {
+						// Get detailed eligibility results with reasons
+						EligibilityResultDto eligibilityResult = eligibilityService
+								.checkEligibilityWithReasons(customerProfile, productId);
+
+						// Log the ineligibility reasons
+						log.info("Customer {} is not eligible for product {} ({}). Reasons:",
+								customerProfile.getCustomerId(), productId, product.getName());
+
+						eligibilityResult.getCheckResults().stream().filter(check -> !check.isPassed())
+								.forEach(check -> log.info("  - {}: Required: {}, Actual: {}, Reason: {}",
+										check.getCheckName(), check.getRequiredValue(), check.getActualValue(),
+										check.getReason()));
+					}
+				});
 
 		// Generate offers for eligible products
 		List<LoanOffer> offers = eligibilityResults.entrySet().stream().filter(Map.Entry::getValue) // Only eligible
