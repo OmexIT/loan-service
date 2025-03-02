@@ -44,6 +44,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class LoanServiceImpl implements LoanService {
 
+	private static final String UNKNOWN_PRODUCT = "Unknown Product";
+
 	private final LoanRepository loanRepository;
 	private final LoanProductConfigProperties loanProductConfig;
 	private final LoanFactory loanFactory;
@@ -154,7 +156,7 @@ public class LoanServiceImpl implements LoanService {
 
 		// Get product name
 		var product = loanProductConfig.getProductById(loan.getProductId());
-		String productName = product != null ? product.getName() : "Unknown Product";
+		String productName = product != null ? product.getName() : UNKNOWN_PRODUCT;
 
 		return convertToLoanDetailsDto(loan, productName);
 	}
@@ -259,7 +261,7 @@ public class LoanServiceImpl implements LoanService {
 
 		// Get product name
 		var product = loanProductConfig.getProductById(loan.getProductId());
-		String productName = product != null ? product.getName() : "Unknown Product";
+		String productName = product != null ? product.getName() : UNKNOWN_PRODUCT;
 
 		return convertToLoanDetailsDto(loan, productName);
 	}
@@ -301,7 +303,7 @@ public class LoanServiceImpl implements LoanService {
 
 		// Get product name
 		var product = loanProductConfig.getProductById(loan.getProductId());
-		String productName = product != null ? product.getName() : "Unknown Product";
+		String productName = product != null ? product.getName() : UNKNOWN_PRODUCT;
 
 		return convertToLoanDetailsDto(loan, productName);
 	}
@@ -329,7 +331,7 @@ public class LoanServiceImpl implements LoanService {
 
 		// Get product name
 		var product = loanProductConfig.getProductById(loan.getProductId());
-		String productName = product != null ? product.getName() : "Unknown Product";
+		String productName = product != null ? product.getName() : UNKNOWN_PRODUCT;
 
 		return convertToLoanDetailsDto(loan, productName);
 	}
@@ -389,7 +391,7 @@ public class LoanServiceImpl implements LoanService {
 
 		// Get product name
 		var product = loanProductConfig.getProductById(loan.getProductId());
-		String productName = product != null ? product.getName() : "Unknown Product";
+		String productName = product != null ? product.getName() : UNKNOWN_PRODUCT;
 
 		return convertToLoanDetailsDto(loan, productName);
 	}
@@ -400,7 +402,7 @@ public class LoanServiceImpl implements LoanService {
 
 		// Get product name
 		var product = loanProductConfig.getProductById(loan.getProductId());
-		String productName = product != null ? product.getName() : "Unknown Product";
+		String productName = product != null ? product.getName() : UNKNOWN_PRODUCT;
 
 		return convertToLoanDetailsDto(loan, productName);
 	}
@@ -411,7 +413,7 @@ public class LoanServiceImpl implements LoanService {
 
 		return loans.stream().map(loan -> {
 			var product = loanProductConfig.getProductById(loan.getProductId());
-			String productName = product != null ? product.getName() : "Unknown Product";
+			String productName = product != null ? product.getName() : UNKNOWN_PRODUCT;
 			return convertToLoanDetailsDto(loan, productName);
 		}).toList();
 	}
@@ -422,7 +424,7 @@ public class LoanServiceImpl implements LoanService {
 
 		return loans.stream().map(loan -> {
 			var product = loanProductConfig.getProductById(loan.getProductId());
-			String productName = product != null ? product.getName() : "Unknown Product";
+			String productName = product != null ? product.getName() : UNKNOWN_PRODUCT;
 			return convertToLoanDetailsDto(loan, productName);
 		}).toList();
 	}
@@ -444,7 +446,7 @@ public class LoanServiceImpl implements LoanService {
 
 		// Get product name
 		var product = loanProductConfig.getProductById(loan.getProductId());
-		String productName = product != null ? product.getName() : "Unknown Product";
+		String productName = product != null ? product.getName() : UNKNOWN_PRODUCT;
 
 		return convertToLoanDetailsDto(loan, productName);
 	}
