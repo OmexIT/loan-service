@@ -15,31 +15,28 @@ import com.kifiya.assetfinance.loan.service.eligibility.AbstractEligibilityRule;
 @Component
 public class EligibilityTagsRule extends AbstractEligibilityRule {
 
-    @Override
-    public String getName() {
-        return "Eligibility Tags";
-    }
+	@Override
+	public String getName() {
+		return "Eligibility Tags";
+	}
 
-    @Override
-    public boolean isApplicable(LoanProduct product) {
-        Set<String> eligibilityTags = product.getEligibilityTags();
-        return eligibilityTags != null && !eligibilityTags.isEmpty();
-    }
+	@Override
+	public boolean isApplicable(LoanProduct product) {
+		Set<String> eligibilityTags = product.getEligibilityTags();
+		return eligibilityTags != null && !eligibilityTags.isEmpty();
+	}
 
-    @Override
-    protected EligibilityCheckResult doEvaluate(CustomerProfileDto customer, LoanProduct product) {
-        Set<String> requiredTags = product.getEligibilityTags();
-        Set<String> customerTags = customer.getCustomerTags();
+	@Override
+	protected EligibilityCheckResult doEvaluate(CustomerProfileDto customer, LoanProduct product) {
+		Set<String> requiredTags = product.getEligibilityTags();
+		Set<String> customerTags = customer.getCustomerTags();
 
-        boolean passed = customerTags != null && !customerTags.isEmpty()
-                && customerTags.stream().anyMatch(requiredTags::contains);
+		boolean passed = customerTags != null && !customerTags.isEmpty()
+				&& customerTags.stream().anyMatch(requiredTags::contains);
 
-        return EligibilityCheckResult.builder()
-                .ruleName(getName())
-                .passed(passed)
-                .failureReason(passed ? null : "Customer does not have any of the required eligibility tags")
-                .expectedValue("At least one of: " + requiredTags)
-                .actualValue(customerTags != null ? customerTags.toString() : "Not provided")
-                .build();
-    }
+		return EligibilityCheckResult.builder().ruleName(getName()).passed(passed)
+				.failureReason(passed ? null : "Customer does not have any of the required eligibility tags")
+				.expectedValue("At least one of: " + requiredTags)
+				.actualValue(customerTags != null ? customerTags.toString() : "Not provided").build();
+	}
 }

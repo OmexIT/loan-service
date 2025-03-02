@@ -13,28 +13,25 @@ import com.kifiya.assetfinance.loan.service.eligibility.AbstractEligibilityRule;
 @Component
 public class MaximumAgeRule extends AbstractEligibilityRule {
 
-    @Override
-    public String getName() {
-        return "Maximum Age";
-    }
+	@Override
+	public String getName() {
+		return "Maximum Age";
+	}
 
-    @Override
-    public boolean isApplicable(LoanProduct product) {
-        return product.getMaximumAge() != null;
-    }
+	@Override
+	public boolean isApplicable(LoanProduct product) {
+		return product.getMaximumAge() != null;
+	}
 
-    @Override
-    protected EligibilityCheckResult doEvaluate(CustomerProfileDto customer, LoanProduct product) {
-        Integer maximumAge = product.getMaximumAge();
-        Integer customerAge = customer.getAge();
-        boolean passed = customerAge != null && customerAge <= maximumAge;
+	@Override
+	protected EligibilityCheckResult doEvaluate(CustomerProfileDto customer, LoanProduct product) {
+		Integer maximumAge = product.getMaximumAge();
+		Integer customerAge = customer.getAge();
+		boolean passed = customerAge != null && customerAge <= maximumAge;
 
-        return EligibilityCheckResult.builder()
-                .ruleName(getName())
-                .passed(passed)
-                .failureReason(passed ? null : "Customer age is above the maximum allowed age")
-                .expectedValue("<= " + (maximumAge != null ? maximumAge.toString() : "Not specified"))
-                .actualValue(customerAge != null ? customerAge.toString() : "Not provided")
-                .build();
-    }
+		return EligibilityCheckResult.builder().ruleName(getName()).passed(passed)
+				.failureReason(passed ? null : "Customer age is above the maximum allowed age")
+				.expectedValue("<= " + (maximumAge != null ? maximumAge.toString() : "Not specified"))
+				.actualValue(customerAge != null ? customerAge.toString() : "Not provided").build();
+	}
 }

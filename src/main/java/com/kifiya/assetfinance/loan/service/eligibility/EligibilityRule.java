@@ -9,27 +9,30 @@ import com.kifiya.assetfinance.loan.dto.product.LoanProduct;
  */
 public interface EligibilityRule {
 
-    /**
-     * Evaluates a customer against a product for this specific rule
-     *
-     * @param customer The customer profile data
-     * @param product  The loan product to check eligibility for
-     * @return The result of the eligibility check
-     */
-    EligibilityCheckResult evaluate(CustomerProfileDto customer, LoanProduct product);
+	/**
+	 * Evaluates a customer against a product for this specific rule
+	 *
+	 * @param customer
+	 *            The customer profile data
+	 * @param product
+	 *            The loan product to check eligibility for
+	 * @return The result of the eligibility check
+	 */
+	EligibilityCheckResult evaluate(CustomerProfileDto customer, LoanProduct product);
 
-    /**
-     * Gets the name of this rule
-     *
-     * @return The rule name
-     */
-    String getName();
+	/**
+	 * Gets the name of this rule
+	 *
+	 * @return The rule name
+	 */
+	String getName();
 
-    /**
-     * Determines if this rule is applicable for the given product
-     *
-     * @param product The loan product to check
-     * @return true if this rule should be applied, false otherwise
-     */
-    boolean isApplicable(LoanProduct product);
+	/**
+	 * Determines if this rule is applicable for the given product
+	 *
+	 * @param product
+	 *            The loan product to check
+	 * @return true if this rule should be applied, false otherwise
+	 */
+	boolean isApplicable(LoanProduct product);
 }

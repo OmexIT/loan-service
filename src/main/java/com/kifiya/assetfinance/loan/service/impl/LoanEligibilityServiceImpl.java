@@ -34,8 +34,8 @@ public class LoanEligibilityServiceImpl implements LoanEligibilityService {
 
 	@Override
 	public boolean checkEligibility(LoanApplicationDto application, LoanProduct product) {
-		log.debug("Checking eligibility for loan application, customer: {}, product: {}",
-				application.getCustomerId(), product.getProductId());
+		log.debug("Checking eligibility for loan application, customer: {}, product: {}", application.getCustomerId(),
+				product.getProductId());
 
 		// Convert LoanApplicationDto to CustomerProfileDto
 		CustomerProfileDto customerProfile = applicationMapper.toCustomerProfile(application);
@@ -94,20 +94,13 @@ public class LoanEligibilityServiceImpl implements LoanEligibilityService {
 		List<EligibilityCheckResult> ruleResults = ruleEngine.evaluateAllRules(profile, product);
 
 		// Create result object
-		EligibilityResultDto result = EligibilityResultDto.builder()
-				.productId(productId)
-				.productName(product.getName())
-				.eligible(ruleResults.stream().allMatch(EligibilityCheckResult::isPassed))
-				.build();
+		EligibilityResultDto result = EligibilityResultDto.builder().productId(productId).productName(product.getName())
+				.eligible(ruleResults.stream().allMatch(EligibilityCheckResult::isPassed)).build();
 
 		// Add all rule results
 		for (EligibilityCheckResult ruleResult : ruleResults) {
-			result.addCheckResult(
-					ruleResult.getRuleName(),
-					ruleResult.isPassed(),
-					ruleResult.getFailureReason(),
-					ruleResult.getExpectedValue(),
-					ruleResult.getActualValue());
+			result.addCheckResult(ruleResult.getRuleName(), ruleResult.isPassed(), ruleResult.getFailureReason(),
+					ruleResult.getExpectedValue(), ruleResult.getActualValue());
 		}
 
 		return result;

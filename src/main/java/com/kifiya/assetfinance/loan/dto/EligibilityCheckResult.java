@@ -13,9 +13,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class EligibilityCheckResult {
-    private String ruleName;
-    private boolean passed;
-    private String failureReason;
-    private String expectedValue;
-    private String actualValue;
+	private String ruleName;
+	private boolean passed;
+	private String failureReason;
+	private String expectedValue;
+	private String actualValue;
 }

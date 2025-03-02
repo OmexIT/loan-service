@@ -16,29 +16,26 @@ import com.kifiya.assetfinance.loan.service.eligibility.AbstractEligibilityRule;
 @Component
 public class EmploymentStatusRule extends AbstractEligibilityRule {
 
-    @Override
-    public String getName() {
-        return "Employment Status";
-    }
+	@Override
+	public String getName() {
+		return "Employment Status";
+	}
 
-    @Override
-    public boolean isApplicable(LoanProduct product) {
-        Set<EmploymentStatus> eligibleStatuses = product.getEligibleEmploymentStatuses();
-        return eligibleStatuses != null && !eligibleStatuses.isEmpty();
-    }
+	@Override
+	public boolean isApplicable(LoanProduct product) {
+		Set<EmploymentStatus> eligibleStatuses = product.getEligibleEmploymentStatuses();
+		return eligibleStatuses != null && !eligibleStatuses.isEmpty();
+	}
 
-    @Override
-    protected EligibilityCheckResult doEvaluate(CustomerProfileDto customer, LoanProduct product) {
-        Set<EmploymentStatus> eligibleStatuses = product.getEligibleEmploymentStatuses();
-        EmploymentStatus customerStatus = customer.getEmploymentStatus();
-        boolean passed = customerStatus != null && eligibleStatuses.contains(customerStatus);
+	@Override
+	protected EligibilityCheckResult doEvaluate(CustomerProfileDto customer, LoanProduct product) {
+		Set<EmploymentStatus> eligibleStatuses = product.getEligibleEmploymentStatuses();
+		EmploymentStatus customerStatus = customer.getEmploymentStatus();
+		boolean passed = customerStatus != null && eligibleStatuses.contains(customerStatus);
 
-        return EligibilityCheckResult.builder()
-                .ruleName(getName())
-                .passed(passed)
-                .failureReason(passed ? null : "Customer employment status is not eligible for this product")
-                .expectedValue("One of: " + eligibleStatuses)
-                .actualValue(customerStatus != null ? customerStatus.toString() : "Not provided")
-                .build();
-    }
+		return EligibilityCheckResult.builder().ruleName(getName()).passed(passed)
+				.failureReason(passed ? null : "Customer employment status is not eligible for this product")
+				.expectedValue("One of: " + eligibleStatuses)
+				.actualValue(customerStatus != null ? customerStatus.toString() : "Not provided").build();
+	}
 }

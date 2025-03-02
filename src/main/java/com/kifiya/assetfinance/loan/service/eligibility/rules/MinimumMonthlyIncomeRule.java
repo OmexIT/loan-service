@@ -15,29 +15,26 @@ import com.kifiya.assetfinance.loan.service.eligibility.AbstractEligibilityRule;
 @Component
 public class MinimumMonthlyIncomeRule extends AbstractEligibilityRule {
 
-    @Override
-    public String getName() {
-        return "Monthly Income";
-    }
+	@Override
+	public String getName() {
+		return "Monthly Income";
+	}
 
-    @Override
-    public boolean isApplicable(LoanProduct product) {
-        return product.getMinimumMonthlyIncome() != null;
-    }
+	@Override
+	public boolean isApplicable(LoanProduct product) {
+		return product.getMinimumMonthlyIncome() != null;
+	}
 
-    @Override
-    protected EligibilityCheckResult doEvaluate(CustomerProfileDto customer, LoanProduct product) {
-        BigDecimal minimumMonthlyIncome = product.getMinimumMonthlyIncome();
-        BigDecimal customerMonthlyIncome = customer.getMonthlyIncome();
-        boolean passed = customerMonthlyIncome != null && customerMonthlyIncome.compareTo(minimumMonthlyIncome) >= 0;
+	@Override
+	protected EligibilityCheckResult doEvaluate(CustomerProfileDto customer, LoanProduct product) {
+		BigDecimal minimumMonthlyIncome = product.getMinimumMonthlyIncome();
+		BigDecimal customerMonthlyIncome = customer.getMonthlyIncome();
+		boolean passed = customerMonthlyIncome != null && customerMonthlyIncome.compareTo(minimumMonthlyIncome) >= 0;
 
-        return EligibilityCheckResult.builder()
-                .ruleName(getName())
-                .passed(passed)
-                .failureReason(passed ? null : "Customer monthly income is below the minimum required income")
-                .expectedValue(
-                        ">= " + (minimumMonthlyIncome != null ? minimumMonthlyIncome.toString() : "Not specified"))
-                .actualValue(customerMonthlyIncome != null ? customerMonthlyIncome.toString() : "Not provided")
-                .build();
-    }
+		return EligibilityCheckResult.builder().ruleName(getName()).passed(passed)
+				.failureReason(passed ? null : "Customer monthly income is below the minimum required income")
+				.expectedValue(
+						">= " + (minimumMonthlyIncome != null ? minimumMonthlyIncome.toString() : "Not specified"))
+				.actualValue(customerMonthlyIncome != null ? customerMonthlyIncome.toString() : "Not provided").build();
+	}
 }

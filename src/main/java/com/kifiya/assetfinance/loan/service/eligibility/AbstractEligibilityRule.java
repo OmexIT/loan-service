@@ -14,40 +14,37 @@ import com.kifiya.assetfinance.loan.dto.product.LoanProduct;
  */
 public abstract class AbstractEligibilityRule implements EligibilityRule {
 
-    protected final Logger log = LoggerFactory.getLogger(getClass());
+	protected final Logger log = LoggerFactory.getLogger(getClass());
 
-    /**
-     * Template method for rule evaluation
-     */
-    @Override
-    public EligibilityCheckResult evaluate(CustomerProfileDto customer, LoanProduct product) {
-        if (!isApplicable(product)) {
-            return EligibilityCheckResult.builder()
-                    .ruleName(getName())
-                    .passed(true)
-                    .build();
-        }
+	/**
+	 * Template method for rule evaluation
+	 */
+	@Override
+	public EligibilityCheckResult evaluate(CustomerProfileDto customer, LoanProduct product) {
+		if (!isApplicable(product)) {
+			return EligibilityCheckResult.builder().ruleName(getName()).passed(true).build();
+		}
 
-        EligibilityCheckResult result = doEvaluate(customer, product);
-        logResult(result, customer.getCustomerId(), product.getProductId());
-        return result;
-    }
+		EligibilityCheckResult result = doEvaluate(customer, product);
+		logResult(result, customer.getCustomerId(), product.getProductId());
+		return result;
+	}
 
-    /**
-     * Logs the result of the eligibility check
-     */
-    protected void logResult(EligibilityCheckResult result, UUID customerId, UUID productId) {
-        if (result.isPassed()) {
-            log.debug("Customer {} passed {} check for product {}", customerId, getName(), productId);
-        } else {
-            log.info("Customer {} failed {} check for product {}. Required: {}, Actual: {}, Reason: {}",
-                    customerId, getName(), productId, result.getExpectedValue(), result.getActualValue(),
-                    result.getFailureReason());
-        }
-    }
+	/**
+	 * Logs the result of the eligibility check
+	 */
+	protected void logResult(EligibilityCheckResult result, UUID customerId, UUID productId) {
+		if (result.isPassed()) {
+			log.debug("Customer {} passed {} check for product {}", customerId, getName(), productId);
+		} else {
+			log.info("Customer {} failed {} check for product {}. Required: {}, Actual: {}, Reason: {}", customerId,
+					getName(), productId, result.getExpectedValue(), result.getActualValue(),
+					result.getFailureReason());
+		}
+	}
 
-    /**
-     * Concrete rule implementation
-     */
-    protected abstract EligibilityCheckResult doEvaluate(CustomerProfileDto customer, LoanProduct product);
+	/**
+	 * Concrete rule implementation
+	 */
+	protected abstract EligibilityCheckResult doEvaluate(CustomerProfileDto customer, LoanProduct product);
 }
