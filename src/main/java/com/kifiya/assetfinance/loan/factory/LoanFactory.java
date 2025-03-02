@@ -11,7 +11,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.kifiya.assetfinance.common.util.AccountNumberGenerator;
-import com.kifiya.assetfinance.loan.enums.ChargeCalculationMethod;
 import com.kifiya.assetfinance.loan.enums.FeeApplicationMethod;
 import com.kifiya.assetfinance.loan.service.validation.ChargeTypeFeeMethodValidator;
 import com.kifiya.assetfinance.loan.dto.LoanApplicationDto;
