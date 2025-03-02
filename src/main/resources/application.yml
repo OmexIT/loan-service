@@ -82,11 +82,13 @@ loan:
             percentage: 2 # 2% of loan amount
             chargeTime: "DISBURSEMENT"
             calculationMethod: "PERCENTAGE_OF_DISBURSEMENT_AMOUNT"
+            feeApplicationMethod: "UPFRONT_DEDUCTION"
 
           - name: "Late Payment Fee"
             amount: 500.00
             chargeTime: "OVERDUE_INSTALLMENT"
             calculationMethod: "FLAT"
+            feeApplicationMethod: "SEPARATE_PAYMENT"
 
         # Eligibility criteria
         minimumAge: 21
@@ -148,11 +150,13 @@ loan:
             percentage: 1.5 # 1.5% of loan amount
             chargeTime: "DISBURSEMENT"
             calculationMethod: "PERCENTAGE_OF_DISBURSEMENT_AMOUNT"
+            feeApplicationMethod: "UPFRONT_DEDUCTION"
 
           - name: "Late Payment Fee"
             percentage: 2 # 2% of overdue amount
             chargeTime: "OVERDUE_INSTALLMENT"
             calculationMethod: "PERCENTAGE_OF_AMOUNT_OVERDUE"
+            feeApplicationMethod: "SEPARATE_PAYMENT"
 
         # Eligibility criteria
         minimumAge: 25
