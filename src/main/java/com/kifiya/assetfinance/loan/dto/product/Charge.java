@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 import com.kifiya.assetfinance.loan.enums.ChargeCalculationMethod;
 import com.kifiya.assetfinance.loan.enums.ChargeTime;
+import com.kifiya.assetfinance.loan.enums.FeeApplicationMethod;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -23,4 +24,5 @@ public class Charge {
 	private BigDecimal percentage;
 	private ChargeTime chargeTime;
 	private ChargeCalculationMethod calculationMethod;
+	private FeeApplicationMethod feeApplicationMethod;
 }

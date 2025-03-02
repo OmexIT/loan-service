@@ -19,10 +19,12 @@ import com.kifiya.assetfinance.loan.dto.transaction.TransactionHistoryFilters;
 import com.kifiya.assetfinance.loan.dto.transaction.TransactionHistoryResponse;
 import com.kifiya.assetfinance.loan.enums.ChargeCalculationMethod;
 import com.kifiya.assetfinance.loan.enums.ChargeTime;
+import com.kifiya.assetfinance.loan.enums.FeeApplicationMethod;
 import com.kifiya.assetfinance.loan.enums.LoanStatus;
 import com.kifiya.assetfinance.loan.enums.RepaymentStatus;
 import com.kifiya.assetfinance.loan.enums.TransactionType;
 import com.kifiya.assetfinance.loan.exception.LoanProcessingException;
+import com.kifiya.assetfinance.loan.factory.FeeApplicationStrategyFactory;
 import com.kifiya.assetfinance.loan.factory.LoanFactory;
 import com.kifiya.assetfinance.loan.mapper.LoanMapper;
 import com.kifiya.assetfinance.loan.model.Loan;
@@ -48,6 +50,7 @@ public class LoanServiceImpl implements LoanService {
 	private final LoanEligibilityService eligibilityService;
 	private final LoanTransactionService transactionService;
 	private final LoanMapper loanMapper;
+	private final FeeApplicationStrategyFactory feeApplicationStrategyFactory;
 
 	@Override
 	@Transactional
@@ -527,16 +530,6 @@ public class LoanServiceImpl implements LoanService {
 	private void applyDisbursementCharges(final Loan loan) {
 		BigDecimal principal = loan.getPrincipal();
 
-		// Get current outstanding balances
-		BigDecimal currentOutstandingPrincipal = loan.getOutstandingPrincipal();
-		BigDecimal currentOutstandingInterest = loan.getOutstandingInterest();
-		BigDecimal currentOutstandingFees = loan.getOutstandingFees() != null
-				? loan.getOutstandingFees()
-				: BigDecimal.ZERO;
-		BigDecimal currentOutstandingPenalties = loan.getOutstandingPenalties() != null
-				? loan.getOutstandingPenalties()
-				: BigDecimal.ZERO;
-
 		// Find and process disbursement charges
 		for (LoanCharge charge : loan.getCharges()) {
 			// Use equals method for proper null checking with enums
@@ -544,29 +537,36 @@ public class LoanServiceImpl implements LoanService {
 				// Calculate charge amount based on calculation method
 				BigDecimal calculatedAmount;
 				ChargeCalculationMethod calculationMethod = charge.getCalculationMethod();
+
 				// For percentage-based charges, calculate based on the method. At
-				// disbursement,principal equals disbursement amount. No overdue at disbursement
+				// disbursement, principal equals disbursement amount. No overdue at
+				// disbursement
 				ChargeCalculationMethod.LoanChargeCalculationContext context = new ChargeCalculationMethod.LoanChargeCalculationContext.Builder()
-						.amount(principal).interest(currentOutstandingInterest).chargeValue(charge.getPercentage())
-						.disbursementAmount(principal).amountOverdue(BigDecimal.ZERO).scale(2).build();
+						.amount(principal)
+						.interest(loan.getOutstandingInterest())
+						.chargeValue(charge.getPercentage())
+						.disbursementAmount(principal)
+						.amountOverdue(BigDecimal.ZERO)
+						.scale(2)
+						.build();
 
 				calculatedAmount = calculationMethod.calculateCharge(context);
 				// Update charge amount
 				charge.setAmount(calculatedAmount);
-				charge.setPaid(true);
 
-				currentOutstandingFees = currentOutstandingFees.add(charge.getAmount());
+				// Apply fee according to the fee application method
+				FeeApplicationMethod feeApplicationMethod = charge.getFeeApplicationMethod();
+				if (feeApplicationMethod == null) {
+					// Default to SEPARATE_PAYMENT if not specified
+					feeApplicationMethod = FeeApplicationMethod.SEPARATE_PAYMENT;
+					charge.setFeeApplicationMethod(feeApplicationMethod);
+				}
 
-				LoanTransaction chargeTransaction = LoanTransaction.builder().loanId(loan.getId())
-						.type(TransactionType.CHARGE_APPLIED).transactionDate(Instant.now()).amount(charge.getAmount())
-						.feePortion(charge.getAmount()).outstandingPrincipal(currentOutstandingPrincipal)
-						.outstandingInterest(currentOutstandingInterest).outstandingFees(currentOutstandingFees)
-						.outstandingPenalties(currentOutstandingPenalties)
-						.notes("Applied disbursement charge: " + charge.getName()).build();
+				// Get the appropriate strategy and apply the fee
+				feeApplicationStrategyFactory.getStrategy(feeApplicationMethod).applyFee(loan, charge);
 
-				chargeTransaction.initialize();
-
-				loan.addTransaction(chargeTransaction);
+				// Adjust repayment schedule if needed
+				feeApplicationStrategyFactory.getStrategy(feeApplicationMethod).adjustRepaymentSchedule(loan, charge);
 			}
 		}
 

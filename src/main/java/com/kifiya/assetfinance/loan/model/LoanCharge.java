@@ -11,6 +11,7 @@ import org.springframework.data.relational.core.mapping.Table;
 import com.kifiya.assetfinance.common.model.Auditable;
 import com.kifiya.assetfinance.loan.enums.ChargeCalculationMethod;
 import com.kifiya.assetfinance.loan.enums.ChargeTime;
+import com.kifiya.assetfinance.loan.enums.FeeApplicationMethod;
 
 import lombok.*;
 
@@ -41,6 +42,12 @@ public class LoanCharge extends Auditable<String> {
 
 	@Transient
 	private ChargeCalculationMethod calculationMethod;
+
+	@Column("fee_application_method")
+	private String feeApplicationMethodStr;
+
+	@Transient
+	private FeeApplicationMethod feeApplicationMethod;
 
 	private boolean paid;
 	private boolean waived;
@@ -83,6 +90,34 @@ public class LoanCharge extends Auditable<String> {
 		}
 	}
 
+	// Getters and setters for the FeeApplicationMethod enum
+	public FeeApplicationMethod getFeeApplicationMethod() {
+		if (feeApplicationMethod == null && feeApplicationMethodStr != null) {
+			try {
+				feeApplicationMethod = FeeApplicationMethod.valueOf(feeApplicationMethodStr);
+			} catch (IllegalArgumentException e) {
+				// Handle invalid enum value
+			}
+		}
+		return feeApplicationMethod;
+	}
+
+	public void setFeeApplicationMethod(FeeApplicationMethod feeApplicationMethod) {
+		this.feeApplicationMethod = feeApplicationMethod;
+		if (feeApplicationMethod != null) {
+			this.feeApplicationMethodStr = feeApplicationMethod.name();
+		}
+	}
+
+	/**
+	 * Checks if the fee application method can be changed
+	 * 
+	 * @return true if the charge is not paid and not waived
+	 */
+	public boolean canChangeFeeApplicationMethod() {
+		return !paid && !waived;
+	}
+
 	// Custom builder to ensure string representations are set
 	public static class LoanChargeBuilder {
 		public LoanChargeBuilder chargeTime(ChargeTime chargeTime) {
@@ -97,6 +132,14 @@ public class LoanCharge extends Auditable<String> {
 			this.calculationMethod = calculationMethod;
 			if (calculationMethod != null) {
 				this.calculationMethodStr = calculationMethod.name();
+			}
+			return this;
+		}
+
+		public LoanChargeBuilder feeApplicationMethod(FeeApplicationMethod feeApplicationMethod) {
+			this.feeApplicationMethod = feeApplicationMethod;
+			if (feeApplicationMethod != null) {
+				this.feeApplicationMethodStr = feeApplicationMethod.name();
 			}
 			return this;
 		}
