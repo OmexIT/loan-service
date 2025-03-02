@@ -57,7 +57,7 @@ public class AmortizationStrategy implements FeeApplicationStrategy {
 		}
 
 		// Calculate fee per installment
-		BigDecimal feePerInstallment = charge.getAmount().divide(BigDecimal.valueOf(installmentCount), 2,
+		BigDecimal feePerInstallment = charge.getAmount().divide(BigDecimal.valueOf(installmentCount), 4,
 				RoundingMode.HALF_UP);
 
 		// Keep track of total fee allocated to handle rounding issues

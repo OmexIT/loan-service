@@ -5,6 +5,7 @@ import static org.mockito.Mockito.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -147,10 +148,10 @@ public class FeeApplicationStrategyTest {
 		Set<Repayment> repayments = new HashSet<>();
 		for (int i = 1; i <= 3; i++) {
 			repayments.add(Repayment.builder().id(UUID.randomUUID()).loanId(loan.getId()).installmentNumber(i)
-					.dueDate(LocalDate.now().plusMonths(i)).principalAmount(BigDecimal.valueOf(3000))
-					.interestAmount(BigDecimal.valueOf(100)).feeAmount(BigDecimal.ZERO).penaltyAmount(BigDecimal.ZERO)
-					.totalAmount(BigDecimal.valueOf(3100)).paidAmount(BigDecimal.ZERO)
-					.outstandingAmount(BigDecimal.valueOf(3100)).build());
+					.dueDate(LocalDate.now().plusMonths(i).atStartOfDay(ZoneId.systemDefault()).toInstant())
+					.principalAmount(BigDecimal.valueOf(3000)).interestAmount(BigDecimal.valueOf(100))
+					.feeAmount(BigDecimal.ZERO).penaltyAmount(BigDecimal.ZERO).totalAmount(BigDecimal.valueOf(3100))
+					.paidAmount(BigDecimal.ZERO).outstandingAmount(BigDecimal.valueOf(3100)).build());
 		}
 		loan.setRepaymentSchedule(repayments);
 

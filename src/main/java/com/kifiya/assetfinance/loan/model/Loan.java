@@ -8,6 +8,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
+import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Transient;
 import org.springframework.data.annotation.Version;
@@ -19,15 +20,11 @@ import com.kifiya.assetfinance.common.model.Auditable;
 import com.kifiya.assetfinance.loan.enums.LoanStatus;
 import com.kifiya.assetfinance.loan.enums.RepaymentStatus;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 /**
  * Represents a loan instance created from a loan product. This is the aggregate
  * root entity for the loan domain.
  */
+@EqualsAndHashCode(callSuper = true)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -226,7 +223,8 @@ public class Loan extends Auditable<String> {
 
 		// Update next payment due date
 		this.nextPaymentDueDate = repaymentSchedule.stream().filter(r -> r.getStatus() == RepaymentStatus.PENDING)
-				.map(Repayment::getDueDate).min(LocalDate::compareTo).orElse(null);
+				.map(r -> LocalDate.ofInstant(r.getDueDate(), java.time.ZoneId.systemDefault()))
+				.min(LocalDate::compareTo).orElse(null);
 
 		// Update installment counts
 		this.completedInstallments = (int) repaymentSchedule.stream().filter(r -> r.getStatus() == RepaymentStatus.PAID)

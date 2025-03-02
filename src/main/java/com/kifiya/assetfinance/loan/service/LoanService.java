@@ -2,7 +2,7 @@ package com.kifiya.assetfinance.loan.service;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.time.LocalDate;
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -44,7 +44,7 @@ public interface LoanService {
 	// Repayment methods
 	List<Repayment> getRepaymentSchedule(UUID loanId);
 
-	LoanDetailsDto recordRepayment(UUID loanId, BigDecimal amount, LocalDate paymentDate);
+	LoanDetailsDto recordRepayment(UUID loanId, BigDecimal amount, ZonedDateTime paymentDate);
 
 	LoanDetailsDto recalculateLoanSchedule(UUID loanId);
 

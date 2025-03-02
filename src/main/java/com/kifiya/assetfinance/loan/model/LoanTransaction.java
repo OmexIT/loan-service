@@ -22,6 +22,7 @@ import lombok.*;
  * Captures all financial events related to a loan with proper allocation and
  * tracking.
  */
+@EqualsAndHashCode(callSuper = true)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

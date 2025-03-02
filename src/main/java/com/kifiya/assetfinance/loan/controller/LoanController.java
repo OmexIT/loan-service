@@ -1,7 +1,6 @@
 package com.kifiya.assetfinance.loan.controller;
 
 import java.time.Instant;
-import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -75,7 +74,7 @@ public class LoanController {
 	@PostMapping("/{loanId}/repayment")
 	public ResponseEntity<LoanDetailsDto> recordRepayment(@PathVariable UUID loanId,
 			@RequestParam java.math.BigDecimal amount,
-			@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate paymentDate) {
+			@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) ZonedDateTime paymentDate) {
 		log.info("Recording repayment of {} for loan: {}", amount, loanId);
 		return ResponseEntity.ok(loanService.recordRepayment(loanId, amount, paymentDate));
 	}

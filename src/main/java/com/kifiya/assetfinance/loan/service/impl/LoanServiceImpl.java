@@ -119,16 +119,19 @@ public class LoanServiceImpl implements LoanService {
 
 		// Set disbursement date if provided
 		if (disbursementDate != null) {
-			loan.setDisbursementDate(LocalDate.from(disbursementDate));
-			loan.setMaturityDate(LocalDate.from(disbursementDate.plus(Period.ofDays(loan.getTermInDays()))));
+			LocalDate disbursementLocalDate = LocalDate.ofInstant(disbursementDate, ZoneId.systemDefault());
+			loan.setDisbursementDate(disbursementLocalDate);
+			loan.setMaturityDate(disbursementLocalDate.plus(Period.ofDays(loan.getTermInDays())));
 
 			// Recalculate repayment schedule
-			Set<Repayment> updatedSchedule = recalculateScheduleDates(loan.getRepaymentSchedule(),
-					LocalDate.from(disbursementDate));
+			Set<Repayment> updatedSchedule = recalculateScheduleDates(loan.getRepaymentSchedule(), disbursementDate);
 
 			// Find first repayment due date
-			LocalDate firstDueDate = updatedSchedule.stream().min(Comparator.comparing(Repayment::getInstallmentNumber))
-					.map(Repayment::getDueDate).orElse(null);
+			Instant firstDueDateInstant = updatedSchedule.stream()
+					.min(Comparator.comparing(Repayment::getInstallmentNumber)).map(Repayment::getDueDate).orElse(null);
+			LocalDate firstDueDate = firstDueDateInstant != null
+					? LocalDate.ofInstant(firstDueDateInstant, ZoneId.systemDefault())
+					: null;
 
 			// Update loan
 			loan.setRepaymentSchedule(updatedSchedule);
@@ -163,7 +166,7 @@ public class LoanServiceImpl implements LoanService {
 
 	@Override
 	@Transactional
-	public LoanDetailsDto recordRepayment(UUID loanId, BigDecimal amount, LocalDate paymentDate) {
+	public LoanDetailsDto recordRepayment(UUID loanId, BigDecimal amount, ZonedDateTime paymentDate) {
 		if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
 			throw new IllegalArgumentException("Payment amount must be greater than zero");
 		}
@@ -177,7 +180,8 @@ public class LoanServiceImpl implements LoanService {
 		}
 
 		// Use current date if payment date not provided
-		LocalDate actualPaymentDate = paymentDate != null ? paymentDate : LocalDate.now();
+		Instant actualPaymentInstant = paymentDate != null ? paymentDate.toInstant() : Instant.now();
+		LocalDate actualPaymentDate = LocalDate.ofInstant(actualPaymentInstant, ZoneId.systemDefault());
 
 		// Get outstanding repayments sorted by due date
 		List<Repayment> outstandingRepayments = loan.getRepaymentSchedule().stream()
@@ -217,13 +221,12 @@ public class LoanServiceImpl implements LoanService {
 				repayment.setPaidAmount(repayment.getPaidAmount().add(outstandingForInstallment));
 				repayment.setOutstandingAmount(BigDecimal.ZERO);
 				repayment.setStatus(RepaymentStatus.PAID);
-				repayment.setPaidDate(actualPaymentDate);
+				repayment.setPaidDate(actualPaymentInstant);
 
 				remainingAmount = remainingAmount.subtract(outstandingForInstallment);
 			} else {
 				// Calculate proportional allocation for partial payment
-				BigDecimal ratio = remainingAmount.divide(outstandingForInstallment, 10,
-						java.math.RoundingMode.HALF_UP);
+				BigDecimal ratio = remainingAmount.divide(outstandingForInstallment, 4, java.math.RoundingMode.HALF_UP);
 
 				BigDecimal principalPortion = repayment.getPrincipalAmount().multiply(ratio);
 				BigDecimal interestPortion = repayment.getInterestAmount().multiply(ratio);
@@ -238,7 +241,7 @@ public class LoanServiceImpl implements LoanService {
 				repayment.setPaidAmount(repayment.getPaidAmount().add(remainingAmount));
 				repayment.setOutstandingAmount(outstandingForInstallment.subtract(remainingAmount));
 				repayment.setStatus(RepaymentStatus.PARTIALLY_PAID);
-				repayment.setPaidDate(actualPaymentDate);
+				repayment.setPaidDate(actualPaymentInstant);
 
 				remainingAmount = BigDecimal.ZERO;
 			}
@@ -510,7 +513,7 @@ public class LoanServiceImpl implements LoanService {
 		return dto;
 	}
 
-	private Set<Repayment> recalculateScheduleDates(Set<Repayment> schedule, LocalDate newDisbursementDate) {
+	private Set<Repayment> recalculateScheduleDates(Set<Repayment> schedule, Instant newDisbursementDate) {
 		Set<Repayment> updatedSchedule = new HashSet<>();
 
 		// Sort by installment number
@@ -518,10 +521,12 @@ public class LoanServiceImpl implements LoanService {
 				.toList();
 
 		// Update due dates
-		LocalDate currentDueDate = newDisbursementDate.plusDays(30);
+		LocalDate disbursementLocalDate = LocalDate.ofInstant(newDisbursementDate, ZoneId.systemDefault());
+		LocalDate currentDueDate = disbursementLocalDate.plusDays(30);
 
 		for (Repayment repayment : sortedSchedule) {
-			repayment.setDueDate(currentDueDate);
+			Instant dueDateInstant = currentDueDate.atStartOfDay(ZoneId.systemDefault()).toInstant();
+			repayment.setDueDate(dueDateInstant);
 			currentDueDate = currentDueDate.plusDays(30);
 			updatedSchedule.add(repayment);
 		}
@@ -536,18 +541,14 @@ public class LoanServiceImpl implements LoanService {
 		for (LoanCharge charge : loan.getCharges()) {
 			// Use equals method for proper null checking with enums
 			if (ChargeTime.DISBURSEMENT.equals(charge.getChargeTime()) && !charge.isPaid() && !charge.isWaived()) {
-				// Calculate charge amount based on calculation method
-				BigDecimal calculatedAmount;
-				ChargeCalculationMethod calculationMethod = charge.getCalculationMethod();
-
-				// For percentage-based charges, calculate based on the method. At
-				// disbursement, principal equals disbursement amount. No overdue at
-				// disbursement
+				// Create context for charge calculation
 				ChargeCalculationMethod.LoanChargeCalculationContext context = new ChargeCalculationMethod.LoanChargeCalculationContext.Builder()
 						.amount(principal).interest(loan.getOutstandingInterest()).chargeValue(charge.getPercentage())
-						.disbursementAmount(principal).amountOverdue(BigDecimal.ZERO).scale(2).build();
+						.disbursementAmount(principal).amountOverdue(BigDecimal.ZERO).scale(4).build();
 
-				calculatedAmount = calculationMethod.calculateCharge(context);
+				// Calculate charge amount using the charge's calculateAmount method
+				BigDecimal calculatedAmount = charge.calculateAmount(context);
+
 				// Update charge amount
 				charge.setAmount(calculatedAmount);
 
@@ -604,7 +605,7 @@ public class LoanServiceImpl implements LoanService {
 		// Determine next payment due date
 		schedule.stream().filter(r -> r.getStatus() != RepaymentStatus.PAID && r.getStatus() != RepaymentStatus.WAIVED)
 				.min(Comparator.comparing(Repayment::getDueDate)).ifPresent(r -> {
-					LocalDate dueDate = r.getDueDate();
+					LocalDate dueDate = LocalDate.ofInstant(r.getDueDate(), ZoneId.systemDefault());
 					loan.setNextPaymentDueDate(dueDate);
 				});
 

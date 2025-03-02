@@ -1,7 +1,7 @@
 package com.kifiya.assetfinance.loan.model;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
@@ -35,7 +35,7 @@ public class Repayment extends Auditable<String> {
 	private Integer installmentNumber;
 
 	@Column("due_date")
-	private LocalDate dueDate;
+	private Instant dueDate;
 
 	@Column("principal_amount")
 	private BigDecimal principalAmount;
@@ -56,7 +56,7 @@ public class Repayment extends Auditable<String> {
 	private BigDecimal paidAmount;
 
 	@Column("paid_date")
-	private LocalDate paidDate;
+	private Instant paidDate;
 
 	@Column("principal_paid")
 	private BigDecimal principalPaid;
@@ -109,10 +109,10 @@ public class Repayment extends Auditable<String> {
 			return 0;
 		}
 
-		LocalDate today = LocalDate.now();
-		if (today.isAfter(dueDate)
+		Instant now = Instant.now();
+		if (now.isAfter(dueDate)
 				&& (getStatus() == RepaymentStatus.PENDING || getStatus() == RepaymentStatus.PARTIALLY_PAID)) {
-			return (int) ChronoUnit.DAYS.between(dueDate, today);
+			return (int) ChronoUnit.DAYS.between(dueDate, now);
 		}
 
 		return 0;
@@ -133,7 +133,7 @@ public class Repayment extends Auditable<String> {
 		outstandingAmount = totalAmount.subtract(paidAmount);
 
 		if (paidAmount.compareTo(BigDecimal.ZERO) == 0) {
-			if (dueDate != null && LocalDate.now().isAfter(dueDate)) {
+			if (dueDate != null && Instant.now().isAfter(dueDate)) {
 				setStatus(RepaymentStatus.OVERDUE);
 			} else {
 				setStatus(RepaymentStatus.PENDING);
@@ -162,7 +162,7 @@ public class Repayment extends Auditable<String> {
 	 *            the penalty portion
 	 * @return the remaining amount after applying to this installment
 	 */
-	public BigDecimal applyPayment(BigDecimal amount, LocalDate paymentDate, BigDecimal principalAmount,
+	public BigDecimal applyPayment(BigDecimal amount, Instant paymentDate, BigDecimal principalAmount,
 			BigDecimal interestAmount, BigDecimal feeAmount, BigDecimal penaltyAmount) {
 		if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
 			return BigDecimal.ZERO;

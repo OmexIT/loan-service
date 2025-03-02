@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;
 
+import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Version;
 import org.springframework.data.relational.core.mapping.Table;
@@ -13,15 +14,11 @@ import org.springframework.data.relational.core.mapping.Table;
 import com.kifiya.assetfinance.common.model.Auditable;
 import com.kifiya.assetfinance.loan.enums.OfferStatus;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 /**
  * Represents a loan offer generated for a customer based on their profile. This
  * is stored in Redis with a TTL.
  */
+@EqualsAndHashCode(callSuper = true)
 @Data
 @Builder
 @NoArgsConstructor

@@ -8,3 +8,6 @@ databaseChangeLog:
   - include:
       file: migrations/Version_2025-03-02_144500.sql
       relativeToChangelogFile: true
+  - include:
+      file: migrations/Version_2025-03-02_195000.sql
+      relativeToChangelogFile: true

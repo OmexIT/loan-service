@@ -23,8 +23,9 @@ public class ChargeTypeFeeMethodValidator {
 		allowedMethodsByChargeTime = new EnumMap<>(ChargeTime.class);
 
 		// Configure allowed methods for each charge time
-		allowedMethodsByChargeTime.put(ChargeTime.DISBURSEMENT, EnumSet.of(FeeApplicationMethod.UPFRONT_DEDUCTION,
-				FeeApplicationMethod.CAPITALIZATION, FeeApplicationMethod.SEPARATE_PAYMENT));
+		allowedMethodsByChargeTime.put(ChargeTime.DISBURSEMENT,
+				EnumSet.of(FeeApplicationMethod.UPFRONT_DEDUCTION, FeeApplicationMethod.CAPITALIZATION,
+						FeeApplicationMethod.SEPARATE_PAYMENT, FeeApplicationMethod.AMORTIZATION));
 
 		allowedMethodsByChargeTime.put(ChargeTime.INSTALLMENT, EnumSet.of(FeeApplicationMethod.AMORTIZATION));
 

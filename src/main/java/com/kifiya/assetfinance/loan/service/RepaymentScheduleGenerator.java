@@ -1,7 +1,7 @@
 package com.kifiya.assetfinance.loan.service;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.time.Instant;
 import java.util.Set;
 
 import com.kifiya.assetfinance.loan.model.Loan;
@@ -35,7 +35,7 @@ public interface RepaymentScheduleGenerator {
 	 *            The interest amount
 	 * @return A set of repayment installments
 	 */
-	Set<Repayment> generateSchedule(Loan loan, LocalDate startDate, Integer termInDays, BigDecimal principal,
+	Set<Repayment> generateSchedule(Loan loan, Instant startDate, Integer termInDays, BigDecimal principal,
 			BigDecimal interest);
 
 	/**
@@ -53,7 +53,7 @@ public interface RepaymentScheduleGenerator {
 	 *            The outstanding interest amount
 	 * @return A set of repayment installments
 	 */
-	Set<Repayment> generateRemainingSchedule(Loan loan, LocalDate startDate, int remainingInstallments,
+	Set<Repayment> generateRemainingSchedule(Loan loan, Instant startDate, int remainingInstallments,
 			BigDecimal outstandingPrincipal, BigDecimal outstandingInterest);
 
 	/**

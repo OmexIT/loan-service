@@ -94,7 +94,7 @@ public enum ChargeCalculationMethod {
 			private BigDecimal chargeValue = BigDecimal.ZERO;
 			private BigDecimal disbursementAmount = BigDecimal.ZERO;
 			private BigDecimal amountOverdue = BigDecimal.ZERO;
-			private int scale = 2;
+			private int scale = 4;
 
 			public Builder amount(BigDecimal amount) {
 				this.amount = amount;

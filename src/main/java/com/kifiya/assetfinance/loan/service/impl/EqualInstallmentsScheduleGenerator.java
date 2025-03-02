@@ -2,7 +2,9 @@ package com.kifiya.assetfinance.loan.service.impl;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -35,7 +37,7 @@ public class EqualInstallmentsScheduleGenerator implements RepaymentScheduleGene
 				RoundingMode.HALF_UP);
 		int termInDays = loan.getTermInDays();
 		int numberOfInstallments = (int) Math.ceil(termInDays / 30.0); // Convert days to approximate months
-		LocalDate disbursementDate = LocalDate.from(loan.getDisbursementDate());
+		LocalDate disbursementDate = loan.getDisbursementDate();
 
 		// Calculate equal installment amount using the formula:
 		// EMI = P * r * (1 + r)^n / ((1 + r)^n - 1)
@@ -75,9 +77,11 @@ public class EqualInstallmentsScheduleGenerator implements RepaymentScheduleGene
 			}
 
 			// Calculate due date (one month after previous due date or disbursement date)
-			LocalDate dueDate = i == 1
+			LocalDate dueDateLocal = i == 1
 					? disbursementDate.plusDays(30)
-					: repayments.get(i - 2).getDueDate().plusDays(30);
+					: LocalDate.ofInstant(repayments.get(i - 2).getDueDate(), ZoneId.systemDefault()).plusDays(30);
+
+			Instant dueDate = dueDateLocal.atStartOfDay(ZoneId.systemDefault()).toInstant();
 
 			// Create repayment installment
 			Repayment repayment = Repayment.builder().id(UUID.randomUUID()).loanId(loan.getId()).installmentNumber(i)
@@ -97,20 +101,26 @@ public class EqualInstallmentsScheduleGenerator implements RepaymentScheduleGene
 	}
 
 	@Override
-	public Set<Repayment> generateSchedule(Loan loan, LocalDate startDate, Integer termInDays, BigDecimal principal,
+	public Set<Repayment> generateSchedule(Loan loan, Instant startDate, Integer termInDays, BigDecimal principal,
 			BigDecimal interest) {
+		LocalDate startLocalDate = startDate != null
+				? LocalDate.ofInstant(startDate, ZoneId.systemDefault())
+				: LocalDate.now();
 		// Create a copy of the loan with modified parameters
-		Loan modifiedLoan = Loan.builder().id(loan.getId()).disbursementDate(startDate).termInDays(termInDays)
+		Loan modifiedLoan = Loan.builder().id(loan.getId()).disbursementDate(startLocalDate).termInDays(termInDays)
 				.principal(principal).interestRate(interest).build();
 
 		return generateSchedule(modifiedLoan);
 	}
 
 	@Override
-	public Set<Repayment> generateRemainingSchedule(Loan loan, LocalDate startDate, int remainingInstallments,
+	public Set<Repayment> generateRemainingSchedule(Loan loan, Instant startDate, int remainingInstallments,
 			BigDecimal outstandingPrincipal, BigDecimal outstandingInterest) {
+		LocalDate startLocalDate = startDate != null
+				? LocalDate.ofInstant(startDate, ZoneId.systemDefault())
+				: LocalDate.now();
 		// Create a copy of the loan with modified parameters for remaining schedule
-		Loan modifiedLoan = Loan.builder().id(loan.getId()).disbursementDate(startDate)
+		Loan modifiedLoan = Loan.builder().id(loan.getId()).disbursementDate(startLocalDate)
 				.termInDays(remainingInstallments * 30) // Approximate days based on installments
 				.principal(outstandingPrincipal).interestRate(loan.getInterestRate()).build();
 

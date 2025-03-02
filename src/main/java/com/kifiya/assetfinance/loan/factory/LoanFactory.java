@@ -2,6 +2,7 @@ package com.kifiya.assetfinance.loan.factory;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.Period;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -10,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.kifiya.assetfinance.common.util.AccountNumberGenerator;
+import com.kifiya.assetfinance.loan.enums.ChargeCalculationMethod;
 import com.kifiya.assetfinance.loan.enums.FeeApplicationMethod;
 import com.kifiya.assetfinance.loan.service.validation.ChargeTypeFeeMethodValidator;
 import com.kifiya.assetfinance.loan.dto.LoanApplicationDto;
@@ -93,7 +95,7 @@ public class LoanFactory {
 		// Set next payment due date
 		if (!repaymentSchedule.isEmpty()) {
 			loan.setNextPaymentDueDate(repaymentSchedule.stream().min(Comparator.comparing(Repayment::getDueDate))
-					.map(Repayment::getDueDate).orElse(null));
+					.map(r -> LocalDate.ofInstant(r.getDueDate(), ZoneId.systemDefault())).orElse(null));
 		}
 
 		return loan;
@@ -163,10 +165,23 @@ public class LoanFactory {
 				feeApplicationMethod = feeMethodValidator.getDefaultMethod(charge.getChargeTime());
 			}
 
-			return LoanCharge.builder().id(UUID.randomUUID()).loanId(loanId).name(charge.getName())
+			// Create the loan charge with initial values
+			LoanCharge loanCharge = LoanCharge.builder().id(UUID.randomUUID()).loanId(loanId).name(charge.getName())
 					.chargeTime(charge.getChargeTime()).amount(charge.getAmount())
 					.calculationMethod(charge.getCalculationMethod()).percentage(charge.getPercentage())
 					.feeApplicationMethod(feeApplicationMethod).paid(false).waived(false).build();
+
+			// If the charge has a calculation method and percentage, calculate the amount
+			if (loanCharge.getCalculationMethod() != null && charge.getPercentage() != null) {
+				// For flat charges, we'll use the amount directly from the product charge
+				if (loanCharge.getCalculationMethod() != ChargeCalculationMethod.FLAT) {
+					// For percentage-based charges, we'll calculate the amount when the loan is
+					// disbursed
+					// The actual calculation happens in LoanServiceImpl.applyDisbursementCharges
+				}
+			}
+
+			return loanCharge;
 		}).collect(Collectors.toSet());
 	}
 

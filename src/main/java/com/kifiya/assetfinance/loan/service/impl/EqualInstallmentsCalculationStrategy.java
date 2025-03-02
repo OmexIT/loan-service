@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import com.kifiya.assetfinance.loan.dto.CustomerProfileDto;
 import com.kifiya.assetfinance.loan.dto.LoanOfferCalculationResult;
 import com.kifiya.assetfinance.loan.dto.OfferParameters;
+import com.kifiya.assetfinance.loan.dto.product.Charge;
 import com.kifiya.assetfinance.loan.dto.product.LoanProduct;
 import com.kifiya.assetfinance.loan.service.RepaymentCalculationStrategy;
 
@@ -22,7 +23,7 @@ import lombok.extern.slf4j.Slf4j;
 @Component("equalInstallments")
 public class EqualInstallmentsCalculationStrategy implements RepaymentCalculationStrategy {
 
-	private static final int SCALE = 2;
+	private static final int SCALE = 4;
 	private static final RoundingMode ROUNDING_MODE = RoundingMode.HALF_UP;
 	private static final BigDecimal ONE_HUNDRED = new BigDecimal("100");
 	private static final BigDecimal DAYS_IN_MONTH = new BigDecimal("30");
@@ -214,10 +215,24 @@ public class EqualInstallmentsCalculationStrategy implements RepaymentCalculatio
 	 * Determine service fee based on customer profile and product
 	 */
 	private BigDecimal determineServiceFee(CustomerProfileDto profile, LoanProduct product) {
-		// In a real annotation, this might be based on customer risk profile, credit
-		// score,
-		// etc.
-		// For simplicity, we'll use a fixed percentage
-		return BigDecimal.valueOf(3); // 3%
+		// If the product has no charges, return 0%
+		if (product.getCharges() == null || product.getCharges().isEmpty()) {
+			return BigDecimal.ZERO;
+		}
+
+		// Calculate total percentage from all applicable charges
+		BigDecimal totalPercentage = BigDecimal.ZERO;
+
+		for (Charge charge : product.getCharges()) {
+			// Only consider charges with a percentage value
+			if (charge.getPercentage() != null && charge.getPercentage().compareTo(BigDecimal.ZERO) > 0) {
+				// For now, we'll consider all charges as service fees
+				// In a real implementation, you might want to filter by charge type or other
+				// criteria
+				totalPercentage = totalPercentage.add(charge.getPercentage());
+			}
+		}
+
+		return totalPercentage;
 	}
 }

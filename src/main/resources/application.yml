@@ -150,7 +150,7 @@ loan:
             percentage: 1.5 # 1.5% of loan amount
             chargeTime: "DISBURSEMENT"
             calculationMethod: "PERCENTAGE_OF_DISBURSEMENT_AMOUNT"
-            feeApplicationMethod: "UPFRONT_DEDUCTION"
+            feeApplicationMethod: "AMORTIZATION"
 
           - name: "Late Payment Fee"
             percentage: 2 # 2% of overdue amount

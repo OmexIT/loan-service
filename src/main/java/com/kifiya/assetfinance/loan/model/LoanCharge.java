@@ -18,6 +18,7 @@ import lombok.*;
 /**
  * Represents a loan charge. This is a child entity of the Loan aggregate.
  */
+@EqualsAndHashCode(callSuper = true)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -116,6 +117,20 @@ public class LoanCharge extends Auditable<String> {
 	 */
 	public boolean canChangeFeeApplicationMethod() {
 		return !paid && !waived;
+	}
+
+	/**
+	 * Calculates the charge amount based on the calculation method and context
+	 *
+	 * @param context
+	 *            The context containing all necessary values for calculation
+	 * @return The calculated charge amount
+	 */
+	public BigDecimal calculateAmount(ChargeCalculationMethod.LoanChargeCalculationContext context) {
+		if (this.calculationMethod == null) {
+			return this.amount != null ? this.amount : BigDecimal.ZERO;
+		}
+		return this.calculationMethod.calculateCharge(context);
 	}
 
 	// Custom builder to ensure string representations are set

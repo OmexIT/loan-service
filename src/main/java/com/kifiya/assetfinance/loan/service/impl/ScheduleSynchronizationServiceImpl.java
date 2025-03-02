@@ -1,8 +1,6 @@
 package com.kifiya.assetfinance.loan.service.impl;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.chrono.ChronoLocalDate;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
@@ -164,8 +162,8 @@ public class ScheduleSynchronizationServiceImpl implements ScheduleSynchronizati
 
 			// Apply payment to repayment
 			BigDecimal appliedAmount = repayment.applyPayment(allocation.getTotalAllocated(),
-					LocalDate.from(transaction.getTransactionDate()), allocation.getPrincipalPortion(),
-					allocation.getInterestPortion(), allocation.getFeePortion(), allocation.getPenaltyPortion());
+					transaction.getTransactionDate(), allocation.getPrincipalPortion(), allocation.getInterestPortion(),
+					allocation.getFeePortion(), allocation.getPenaltyPortion());
 
 			// Add to affected repayments
 			affectedRepayments.add(repayment);
@@ -219,7 +217,7 @@ public class ScheduleSynchronizationServiceImpl implements ScheduleSynchronizati
 		// Get future repayments sorted by due date
 		List<Repayment> futureRepayments = loan.getRepaymentSchedule().stream()
 				.filter(r -> r.getStatus() == RepaymentStatus.PENDING
-						&& r.getDueDate().isAfter(ChronoLocalDate.from(transaction.getTransactionDate())))
+						&& r.getDueDate().isAfter(transaction.getTransactionDate()))
 				.sorted(Comparator.comparing(Repayment::getDueDate)).toList();
 
 		Set<Repayment> affectedRepayments = new HashSet<>();
@@ -240,8 +238,8 @@ public class ScheduleSynchronizationServiceImpl implements ScheduleSynchronizati
 
 			// Apply payment to repayment
 			BigDecimal appliedOverpayment = repayment.applyPayment(allocation.getTotalAllocated(),
-					LocalDate.from(transaction.getTransactionDate()), allocation.getPrincipalPortion(),
-					allocation.getInterestPortion(), allocation.getFeePortion(), allocation.getPenaltyPortion());
+					transaction.getTransactionDate(), allocation.getPrincipalPortion(), allocation.getInterestPortion(),
+					allocation.getFeePortion(), allocation.getPenaltyPortion());
 
 			// Add to affected repayments
 			affectedRepayments.add(repayment);

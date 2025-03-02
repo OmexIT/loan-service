@@ -1,6 +1,6 @@
 package com.kifiya.assetfinance.loan.service.impl;
 
-import java.time.LocalDate;
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -171,9 +171,9 @@ public class ScheduleRecalculationServiceImpl implements ScheduleRecalculationSe
 		RepaymentScheduleGenerator generator = findScheduleGenerator(loan);
 
 		// Generate a new schedule for remaining installments
-		LocalDate startDate = LocalDate.now();
+		Instant startDate = Instant.now();
 		if (!newSchedule.isEmpty()) {
-			startDate = newSchedule.stream().map(Repayment::getDueDate).max(LocalDate::compareTo).orElse(startDate);
+			startDate = newSchedule.stream().map(Repayment::getDueDate).max(Instant::compareTo).orElse(startDate);
 		}
 
 		int remainingInstallments = loan.getRemainingInstallments();
