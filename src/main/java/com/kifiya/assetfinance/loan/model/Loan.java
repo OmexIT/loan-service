@@ -233,4 +233,8 @@ public class Loan extends Auditable<String> {
 				.count();
 		this.remainingInstallments = repaymentSchedule.size() - this.completedInstallments;
 	}
+
+	public void applyAuditingToAggregate(String auditor) {
+		applyAuditInfoRecursively(auditor, charges, repaymentSchedule, transactions);
+	}
 }

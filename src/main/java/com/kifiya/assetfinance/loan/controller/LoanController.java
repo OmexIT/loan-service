@@ -2,6 +2,7 @@ package com.kifiya.assetfinance.loan.controller;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -65,8 +66,9 @@ public class LoanController {
 
 	@PostMapping("/{loanId}/disburse")
 	public ResponseEntity<LoanDetailsDto> disburseLoan(@PathVariable UUID loanId,
-			@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant disbursementDate) {
+			@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) ZonedDateTime disbursementDateTime) {
 		log.info("Disbursing loan: {}", loanId);
+		Instant disbursementDate = disbursementDateTime != null ? disbursementDateTime.toInstant() : null;
 		return ResponseEntity.ok(loanService.disburseLoan(loanId, disbursementDate));
 	}
 
