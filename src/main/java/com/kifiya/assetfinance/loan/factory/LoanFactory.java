@@ -48,9 +48,9 @@ public class LoanFactory {
 	 * Creates a new loan instance based on the loan application and product details
 	 *
 	 * @param application
-	 *                    The loan application data
+	 *            The loan application data
 	 * @param product
-	 *                    The loan product configuration
+	 *            The loan product configuration
 	 * @return A new loan instance
 	 */
 	public Loan createLoan(LoanApplicationDto application, LoanProduct product) {
@@ -103,12 +103,12 @@ public class LoanFactory {
 	 * Validates the requested loan term against product constraints
 	 *
 	 * @param requestedTerm
-	 *                      The requested term in days
+	 *            The requested term in days
 	 * @param product
-	 *                      The loan product
+	 *            The loan product
 	 * @return A valid term in days
 	 * @throws IllegalArgumentException
-	 *                                  If the term is invalid
+	 *             If the term is invalid
 	 */
 	private Integer validateTerm(Integer requestedTerm, LoanProduct product) {
 		// Get the maximum term in days from the product duration
@@ -129,7 +129,7 @@ public class LoanFactory {
 	 * Converts the product interest rate to the appropriate period
 	 *
 	 * @param product
-	 *                The loan product
+	 *            The loan product
 	 * @return The normalized interest rate
 	 */
 	private BigDecimal convertInterestRate(LoanProduct product) {
@@ -142,9 +142,9 @@ public class LoanFactory {
 	 * Creates loan charges from the product charge definitions
 	 *
 	 * @param loanId
-	 *                       The loan ID
+	 *            The loan ID
 	 * @param productCharges
-	 *                       The product charge definitions
+	 *            The product charge definitions
 	 * @return A set of loan charges
 	 */
 	private Set<LoanCharge> createLoanCharges(UUID loanId, List<Charge> productCharges) {
@@ -152,41 +152,31 @@ public class LoanFactory {
 			return new HashSet<>();
 		}
 
-		return productCharges.stream()
-				.map(charge -> {
-					// Determine fee application method
-					FeeApplicationMethod feeApplicationMethod = charge.getFeeApplicationMethod();
-					if (feeApplicationMethod == null) {
-						// Default to SEPARATE_PAYMENT if not specified
-						feeApplicationMethod = FeeApplicationMethod.SEPARATE_PAYMENT;
-					} else if (!feeMethodValidator.isValid(charge.getChargeTime(), feeApplicationMethod)) {
-						// If invalid, use default for this charge time
-						feeApplicationMethod = feeMethodValidator.getDefaultMethod(charge.getChargeTime());
-					}
+		return productCharges.stream().map(charge -> {
+			// Determine fee application method
+			FeeApplicationMethod feeApplicationMethod = charge.getFeeApplicationMethod();
+			if (feeApplicationMethod == null) {
+				// Default to SEPARATE_PAYMENT if not specified
+				feeApplicationMethod = FeeApplicationMethod.SEPARATE_PAYMENT;
+			} else if (!feeMethodValidator.isValid(charge.getChargeTime(), feeApplicationMethod)) {
+				// If invalid, use default for this charge time
+				feeApplicationMethod = feeMethodValidator.getDefaultMethod(charge.getChargeTime());
+			}
 
-					return LoanCharge.builder()
-							.id(UUID.randomUUID())
-							.loanId(loanId)
-							.name(charge.getName())
-							.chargeTime(charge.getChargeTime())
-							.amount(charge.getAmount())
-							.calculationMethod(charge.getCalculationMethod())
-							.percentage(charge.getPercentage())
-							.feeApplicationMethod(feeApplicationMethod)
-							.paid(false)
-							.waived(false)
-							.build();
-				})
-				.collect(Collectors.toSet());
+			return LoanCharge.builder().id(UUID.randomUUID()).loanId(loanId).name(charge.getName())
+					.chargeTime(charge.getChargeTime()).amount(charge.getAmount())
+					.calculationMethod(charge.getCalculationMethod()).percentage(charge.getPercentage())
+					.feeApplicationMethod(feeApplicationMethod).paid(false).waived(false).build();
+		}).collect(Collectors.toSet());
 	}
 
 	/**
 	 * Generates a repayment schedule based on the loan and product details
 	 *
 	 * @param loan
-	 *                The loan instance
+	 *            The loan instance
 	 * @param product
-	 *                The loan product
+	 *            The loan product
 	 * @return A list of repayment installments
 	 */
 	private Set<Repayment> generateRepaymentSchedule(Loan loan, LoanProduct product) {

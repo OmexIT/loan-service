@@ -542,13 +542,8 @@ public class LoanServiceImpl implements LoanService {
 				// disbursement, principal equals disbursement amount. No overdue at
 				// disbursement
 				ChargeCalculationMethod.LoanChargeCalculationContext context = new ChargeCalculationMethod.LoanChargeCalculationContext.Builder()
-						.amount(principal)
-						.interest(loan.getOutstandingInterest())
-						.chargeValue(charge.getPercentage())
-						.disbursementAmount(principal)
-						.amountOverdue(BigDecimal.ZERO)
-						.scale(2)
-						.build();
+						.amount(principal).interest(loan.getOutstandingInterest()).chargeValue(charge.getPercentage())
+						.disbursementAmount(principal).amountOverdue(BigDecimal.ZERO).scale(2).build();
 
 				calculatedAmount = calculationMethod.calculateCharge(context);
 				// Update charge amount

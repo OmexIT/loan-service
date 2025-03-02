@@ -18,45 +18,41 @@ import com.kifiya.assetfinance.loan.service.FeeApplicationStrategy;
 @Component
 public class SeparatePaymentStrategy implements FeeApplicationStrategy {
 
-    @Override
-    public void applyFee(Loan loan, LoanCharge charge) {
-        // Mark charge as paid
-        charge.setPaid(true);
+	@Override
+	public void applyFee(Loan loan, LoanCharge charge) {
+		// Mark charge as paid
+		charge.setPaid(true);
 
-        // Create transaction for the charge
-        LoanTransaction chargeTransaction = LoanTransaction.builder()
-                .id(UUID.randomUUID())
-                .loanId(loan.getId())
-                .type(TransactionType.CHARGE_APPLIED)
-                .transactionDate(Instant.now())
-                .amount(charge.getAmount())
-                .feePortion(charge.getAmount())
-                .outstandingPrincipal(loan.getOutstandingPrincipal())
-                .outstandingInterest(loan.getOutstandingInterest())
-                .outstandingFees(loan.getOutstandingFees() != null ? loan.getOutstandingFees().add(charge.getAmount())
-                        : charge.getAmount())
-                .outstandingPenalties(loan.getOutstandingPenalties())
-                .notes("Applied separate payment charge: " + charge.getName())
-                .build();
+		// Create transaction for the charge
+		LoanTransaction chargeTransaction = LoanTransaction.builder().id(UUID.randomUUID()).loanId(loan.getId())
+				.type(TransactionType.CHARGE_APPLIED).transactionDate(Instant.now()).amount(charge.getAmount())
+				.feePortion(charge.getAmount()).outstandingPrincipal(loan.getOutstandingPrincipal())
+				.outstandingInterest(loan.getOutstandingInterest())
+				.outstandingFees(loan.getOutstandingFees() != null
+						? loan.getOutstandingFees().add(charge.getAmount())
+						: charge.getAmount())
+				.outstandingPenalties(loan.getOutstandingPenalties())
+				.notes("Applied separate payment charge: " + charge.getName()).build();
 
-        chargeTransaction.initialize();
-        loan.addTransaction(chargeTransaction);
+		chargeTransaction.initialize();
+		loan.addTransaction(chargeTransaction);
 
-        // Update loan's outstanding fees
-        loan.setOutstandingFees(loan.getOutstandingFees() != null ? loan.getOutstandingFees().add(charge.getAmount())
-                : charge.getAmount());
-        loan.setTotalOutstanding(loan.getTotalOutstanding().add(charge.getAmount()));
-    }
+		// Update loan's outstanding fees
+		loan.setOutstandingFees(loan.getOutstandingFees() != null
+				? loan.getOutstandingFees().add(charge.getAmount())
+				: charge.getAmount());
+		loan.setTotalOutstanding(loan.getTotalOutstanding().add(charge.getAmount()));
+	}
 
-    @Override
-    public void adjustRepaymentSchedule(Loan loan, LoanCharge charge) {
-        // No adjustment needed for separate payment
-        // The repayment schedule is based on the principal amount,
-        // which is not affected by this fee application method
-    }
+	@Override
+	public void adjustRepaymentSchedule(Loan loan, LoanCharge charge) {
+		// No adjustment needed for separate payment
+		// The repayment schedule is based on the principal amount,
+		// which is not affected by this fee application method
+	}
 
-    @Override
-    public boolean appliesTo(FeeApplicationMethod method) {
-        return FeeApplicationMethod.SEPARATE_PAYMENT == method;
-    }
+	@Override
+	public boolean appliesTo(FeeApplicationMethod method) {
+		return FeeApplicationMethod.SEPARATE_PAYMENT == method;
+	}
 }

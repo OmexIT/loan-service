@@ -24,33 +24,34 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class LoanChargeController {
 
-    private final LoanChargeService loanChargeService;
+	private final LoanChargeService loanChargeService;
 
-    /**
-     * Update the fee application method for a loan charge
-     * 
-     * @param loanId   The loan ID
-     * @param chargeId The charge ID
-     * @param request  The request containing the new fee application method
-     * @return The updated loan charge
-     */
-    @PutMapping("/{chargeId}/fee-application-method")
-    public ResponseEntity<LoanCharge> updateFeeApplicationMethod(
-            @PathVariable UUID loanId,
-            @PathVariable UUID chargeId,
-            @RequestBody FeeApplicationMethodUpdateRequest request) {
+	/**
+	 * Update the fee application method for a loan charge
+	 * 
+	 * @param loanId
+	 *            The loan ID
+	 * @param chargeId
+	 *            The charge ID
+	 * @param request
+	 *            The request containing the new fee application method
+	 * @return The updated loan charge
+	 */
+	@PutMapping("/{chargeId}/fee-application-method")
+	public ResponseEntity<LoanCharge> updateFeeApplicationMethod(@PathVariable UUID loanId, @PathVariable UUID chargeId,
+			@RequestBody FeeApplicationMethodUpdateRequest request) {
 
-        LoanCharge updatedCharge = loanChargeService.updateFeeApplicationMethod(
-                loanId, chargeId, request.getFeeApplicationMethod());
+		LoanCharge updatedCharge = loanChargeService.updateFeeApplicationMethod(loanId, chargeId,
+				request.getFeeApplicationMethod());
 
-        return ResponseEntity.ok(updatedCharge);
-    }
+		return ResponseEntity.ok(updatedCharge);
+	}
 
-    /**
-     * Request object for updating fee application method
-     */
-    @Data
-    public static class FeeApplicationMethodUpdateRequest {
-        private FeeApplicationMethod feeApplicationMethod;
-    }
+	/**
+	 * Request object for updating fee application method
+	 */
+	@Data
+	public static class FeeApplicationMethodUpdateRequest {
+		private FeeApplicationMethod feeApplicationMethod;
+	}
 }

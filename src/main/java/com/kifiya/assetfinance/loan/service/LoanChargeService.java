@@ -10,13 +10,16 @@ import com.kifiya.assetfinance.loan.model.LoanCharge;
  */
 public interface LoanChargeService {
 
-    /**
-     * Updates the fee application method for a loan charge
-     * 
-     * @param loanId               The loan ID
-     * @param chargeId             The charge ID
-     * @param feeApplicationMethod The new fee application method
-     * @return The updated loan charge
-     */
-    LoanCharge updateFeeApplicationMethod(UUID loanId, UUID chargeId, FeeApplicationMethod feeApplicationMethod);
+	/**
+	 * Updates the fee application method for a loan charge
+	 * 
+	 * @param loanId
+	 *            The loan ID
+	 * @param chargeId
+	 *            The charge ID
+	 * @param feeApplicationMethod
+	 *            The new fee application method
+	 * @return The updated loan charge
+	 */
+	LoanCharge updateFeeApplicationMethod(UUID loanId, UUID chargeId, FeeApplicationMethod feeApplicationMethod);
 }
