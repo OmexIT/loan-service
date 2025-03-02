@@ -181,7 +181,6 @@ public class LoanServiceImpl implements LoanService {
 
 		// Use current date if payment date not provided
 		Instant actualPaymentInstant = paymentDate != null ? paymentDate.toInstant() : Instant.now();
-		LocalDate actualPaymentDate = LocalDate.ofInstant(actualPaymentInstant, ZoneId.systemDefault());
 
 		// Get outstanding repayments sorted by due date
 		List<Repayment> outstandingRepayments = loan.getRepaymentSchedule().stream()

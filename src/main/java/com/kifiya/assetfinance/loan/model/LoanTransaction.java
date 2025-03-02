@@ -85,10 +85,10 @@ public class LoanTransaction extends Auditable<String> {
 	}
 
 	public void setAffectedRepaymentIds(Set<UUID> repaymentIds) {
-		this.affectedRepayments = repaymentIds.stream().map(id -> {
+		this.affectedRepayments = repaymentIds.stream().map(affectedRepaymentId -> {
 			AffectedRepayment ar = new AffectedRepayment();
 			ar.setId(UUID.randomUUID());
-			ar.setRepaymentId(id);
+			ar.setRepaymentId(affectedRepaymentId);
 			return ar;
 		}).collect(Collectors.toSet());
 	}

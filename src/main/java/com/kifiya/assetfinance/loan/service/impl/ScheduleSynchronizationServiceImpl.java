@@ -143,7 +143,7 @@ public class ScheduleSynchronizationServiceImpl implements ScheduleSynchronizati
 		List<Repayment> pendingRepayments = loan.getRepaymentSchedule().stream()
 				.filter(r -> r.getStatus() == RepaymentStatus.PENDING || r.getStatus() == RepaymentStatus.PARTIALLY_PAID
 						|| r.getStatus() == RepaymentStatus.OVERDUE)
-				.sorted(Comparator.comparing(Repayment::getDueDate)).collect(Collectors.toList());
+				.sorted(Comparator.comparing(Repayment::getDueDate)).toList();
 
 		BigDecimal remainingAmount = paymentAmount;
 
@@ -279,15 +279,11 @@ public class ScheduleSynchronizationServiceImpl implements ScheduleSynchronizati
 		}
 
 		// If paid amount exceeds due amount by more than 10%, recalculate
-		if (totalPaid.compareTo(totalDue.multiply(new BigDecimal("1.1"))) > 0) {
-			return true;
-		}
+        return totalPaid.compareTo(totalDue.multiply(new BigDecimal("1.1"))) > 0;
 
 		// 3. If there are significant changes in interest rates or other loan terms
 		// This would be implemented based on business rules
-
-		return false;
-	}
+    }
 
 	// Helper methods
 
@@ -306,7 +302,7 @@ public class ScheduleSynchronizationServiceImpl implements ScheduleSynchronizati
 	}
 
 	private Set<Repayment> processWaiverTransaction(Loan loan, LoanTransaction transaction) {
-		// Implementation depends on business rules for waivers
+		// TODO: Implementation depends on business rules for waivers
 		// For example, waiving interest on specific installments
 
 		// For now, just mark the loan for schedule evaluation
@@ -316,7 +312,7 @@ public class ScheduleSynchronizationServiceImpl implements ScheduleSynchronizati
 	}
 
 	private void processWriteOffTransaction(Loan loan, LoanTransaction transaction) {
-		// Implementation depends on business rules for write-offs
+		// TODO: Implementation depends on business rules for write-offs
 		// Typically, this would close the loan and mark all installments as paid
 
 		// For now, just mark all pending repayments as waived

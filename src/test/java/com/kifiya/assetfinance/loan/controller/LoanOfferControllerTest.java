@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -85,7 +86,7 @@ class LoanOfferControllerTest {
         @WithMockUser
         void testGenerateOffers() throws Exception {
                 when(loanOfferService.generateOffersForCustomer(any(CustomerProfileDto.class)))
-                                .thenReturn(Arrays.asList(offerDto));
+                                .thenReturn(Collections.singletonList(offerDto));
 
                 mockMvc.perform(post("/api/v1/offers/generate")
                                 .contentType(MediaType.APPLICATION_JSON)
@@ -101,7 +102,7 @@ class LoanOfferControllerTest {
         @WithMockUser
         void testGetCustomerOffers() throws Exception {
                 when(loanOfferService.getActiveOffersForCustomer(customerId))
-                                .thenReturn(Arrays.asList(offerDto));
+                                .thenReturn(Collections.singletonList(offerDto));
 
                 mockMvc.perform(get("/api/v1/offers/customer/{customerId}", customerId))
                                 .andExpect(status().isOk())

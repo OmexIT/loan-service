@@ -27,7 +27,7 @@ import com.kifiya.assetfinance.loan.model.LoanCharge;
 import com.kifiya.assetfinance.loan.service.LoanChargeService;
 
 @WebMvcTest(LoanChargeController.class)
-public class LoanChargeControllerTest {
+class LoanChargeControllerTest {
 
 	@Autowired
 	private MockMvc mockMvc;
@@ -55,7 +55,7 @@ public class LoanChargeControllerTest {
 	}
 
 	@Test
-	public void testUpdateFeeApplicationMethod_Success() throws Exception {
+	void testUpdateFeeApplicationMethod_Success() throws Exception {
 		// Setup
 		FeeApplicationMethodUpdateRequest request = new FeeApplicationMethodUpdateRequest();
 		request.setFeeApplicationMethod(FeeApplicationMethod.UPFRONT_DEDUCTION);
@@ -73,7 +73,7 @@ public class LoanChargeControllerTest {
 	}
 
 	@Test
-	public void testUpdateFeeApplicationMethod_LoanNotFound() throws Exception {
+	void testUpdateFeeApplicationMethod_LoanNotFound() throws Exception {
 		// Setup
 		FeeApplicationMethodUpdateRequest request = new FeeApplicationMethodUpdateRequest();
 		request.setFeeApplicationMethod(FeeApplicationMethod.UPFRONT_DEDUCTION);
@@ -90,7 +90,7 @@ public class LoanChargeControllerTest {
 	}
 
 	@Test
-	public void testUpdateFeeApplicationMethod_ChargeNotFound() throws Exception {
+	void testUpdateFeeApplicationMethod_ChargeNotFound() throws Exception {
 		// Setup
 		FeeApplicationMethodUpdateRequest request = new FeeApplicationMethodUpdateRequest();
 		request.setFeeApplicationMethod(FeeApplicationMethod.UPFRONT_DEDUCTION);
@@ -107,7 +107,7 @@ public class LoanChargeControllerTest {
 	}
 
 	@Test
-	public void testUpdateFeeApplicationMethod_InvalidLoanStatus() throws Exception {
+	void testUpdateFeeApplicationMethod_InvalidLoanStatus() throws Exception {
 		// Setup
 		FeeApplicationMethodUpdateRequest request = new FeeApplicationMethodUpdateRequest();
 		request.setFeeApplicationMethod(FeeApplicationMethod.UPFRONT_DEDUCTION);
@@ -126,7 +126,7 @@ public class LoanChargeControllerTest {
 	}
 
 	@Test
-	public void testUpdateFeeApplicationMethod_ChargePaid() throws Exception {
+	void testUpdateFeeApplicationMethod_ChargePaid() throws Exception {
 		// Setup
 		FeeApplicationMethodUpdateRequest request = new FeeApplicationMethodUpdateRequest();
 		request.setFeeApplicationMethod(FeeApplicationMethod.UPFRONT_DEDUCTION);
@@ -144,7 +144,7 @@ public class LoanChargeControllerTest {
 	}
 
 	@Test
-	public void testUpdateFeeApplicationMethod_InvalidFeeApplicationMethod() throws Exception {
+	void testUpdateFeeApplicationMethod_InvalidFeeApplicationMethod() throws Exception {
 		// Setup
 		FeeApplicationMethodUpdateRequest request = new FeeApplicationMethodUpdateRequest();
 		request.setFeeApplicationMethod(FeeApplicationMethod.UPFRONT_DEDUCTION);

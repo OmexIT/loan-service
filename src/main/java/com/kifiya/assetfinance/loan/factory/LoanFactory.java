@@ -166,22 +166,10 @@ public class LoanFactory {
 			}
 
 			// Create the loan charge with initial values
-			LoanCharge loanCharge = LoanCharge.builder().id(UUID.randomUUID()).loanId(loanId).name(charge.getName())
+			return LoanCharge.builder().id(UUID.randomUUID()).loanId(loanId).name(charge.getName())
 					.chargeTime(charge.getChargeTime()).amount(charge.getAmount())
 					.calculationMethod(charge.getCalculationMethod()).percentage(charge.getPercentage())
 					.feeApplicationMethod(feeApplicationMethod).paid(false).waived(false).build();
-
-			// If the charge has a calculation method and percentage, calculate the amount
-			if (loanCharge.getCalculationMethod() != null && charge.getPercentage() != null) {
-				// For flat charges, we'll use the amount directly from the product charge
-				if (loanCharge.getCalculationMethod() != ChargeCalculationMethod.FLAT) {
-					// For percentage-based charges, we'll calculate the amount when the loan is
-					// disbursed
-					// The actual calculation happens in LoanServiceImpl.applyDisbursementCharges
-				}
-			}
-
-			return loanCharge;
 		}).collect(Collectors.toSet());
 	}
 
