@@ -61,9 +61,10 @@ public class LoanOfferServiceImpl implements LoanOfferService {
 				OfferStatus.ACTIVE);
 
 		if (activeOffers.size() >= loanOfferConfig.getMaxActiveOffers()) {
-			throw new LoanProcessingException(String.format(
-					"Customer already has maximum number of active offers (%d). Please accept or reject existing offers before requesting new ones.",
-					loanOfferConfig.getMaxActiveOffers()), ErrorCode.MAX_ACTIVE_OFFERS_EXCEEDED);
+			throw new LoanProcessingException(
+					"Customer already has maximum number of active offers (%d). Please accept or reject existing offers before requesting new ones."
+							.formatted(loanOfferConfig.getMaxActiveOffers()),
+					ErrorCode.MAX_ACTIVE_OFFERS_EXCEEDED);
 		}
 
 		// Check eligibility for all products

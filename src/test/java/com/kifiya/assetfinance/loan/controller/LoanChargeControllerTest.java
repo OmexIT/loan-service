@@ -1,6 +1,7 @@
 package com.kifiya.assetfinance.loan.controller;
 
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -15,7 +16,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.kifiya.assetfinance.common.enums.ErrorCode;
 import com.kifiya.assetfinance.common.exception.ResourceNotFoundException;
 import com.kifiya.assetfinance.loan.controller.LoanChargeController.FeeApplicationMethodUpdateRequest;

@@ -15,7 +15,11 @@ import org.springframework.data.relational.core.mapping.Table;
 import com.kifiya.assetfinance.common.model.Auditable;
 import com.kifiya.assetfinance.loan.enums.TransactionType;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 
 /**
  * Represents a loan transaction. This is a child entity of the Loan aggregate.

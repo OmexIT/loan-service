@@ -10,7 +10,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.UUID;
 
@@ -23,8 +22,7 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import tools.jackson.databind.ObjectMapper;
 import com.kifiya.assetfinance.common.enums.ErrorCode;
 import com.kifiya.assetfinance.loan.dto.CustomerProfileDto;
 import com.kifiya.assetfinance.loan.dto.LoanDetailsDto;
@@ -54,7 +52,6 @@ class LoanOfferControllerTest {
 	@BeforeEach
 	void setUp() {
 		objectMapper = new ObjectMapper();
-		objectMapper.registerModule(new JavaTimeModule());
 
 		customerId = UUID.randomUUID();
 		productId = UUID.randomUUID();

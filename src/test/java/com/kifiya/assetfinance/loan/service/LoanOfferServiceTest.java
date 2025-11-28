@@ -212,8 +212,7 @@ class LoanOfferServiceTest {
 
                 // Verify exception details
                 assertEquals(ErrorCode.MAX_ACTIVE_OFFERS_EXCEEDED, exception.getErrorCode());
-                assertEquals(String.format(
-                                "Customer already has maximum number of active offers (%d). Please accept or reject existing offers before requesting new ones.",
-                                5), exception.getMessage());
+                assertEquals("Customer already has maximum number of active offers (%d). Please accept or reject existing offers before requesting new ones.".formatted(
+						5), exception.getMessage());
         }
 }

@@ -33,8 +33,8 @@ public class EqualInstallmentsScheduleGenerator implements RepaymentScheduleGene
 
 		// Get loan parameters
 		BigDecimal principal = loan.getPrincipal();
-		BigDecimal dailyInterestRate = loan.getInterestRate().divide(BigDecimal.valueOf(365).multiply(BigDecimal.valueOf(100)), 10,
-				RoundingMode.HALF_UP);
+		BigDecimal dailyInterestRate = loan.getInterestRate()
+				.divide(BigDecimal.valueOf(365).multiply(BigDecimal.valueOf(100)), 10, RoundingMode.HALF_UP);
 		int termInDays = loan.getTermInDays();
 		int numberOfInstallments = (int) Math.ceil(termInDays / 30.0); // Convert days to approximate months
 		LocalDate disbursementDate = loan.getDisbursementDate();

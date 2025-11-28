@@ -31,7 +31,7 @@ public class AccountNumberGenerator {
 		sb.append(LocalDateTime.now().format(DATE_FORMAT));
 
 		// Add sequence number
-		String sequence = String.format("%04d", SEQUENCE.getAndIncrement());
+		String sequence = "%04d".formatted(SEQUENCE.getAndIncrement());
 		sb.append(sequence);
 
 		// If length is still not met, add random digits

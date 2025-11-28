@@ -7,7 +7,6 @@ import java.time.Period;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.kifiya.assetfinance.common.util.AccountNumberGenerator;
@@ -34,7 +33,6 @@ public class LoanFactory {
 	private final RepaymentScheduleGenerator equalPrincipalScheduleGenerator;
 	private final ChargeTypeFeeMethodValidator feeMethodValidator;
 
-	@Autowired
 	public LoanFactory(AccountNumberGenerator accountNumberGenerator,
 			RepaymentScheduleGenerator equalInstallmentsScheduleGenerator,
 			RepaymentScheduleGenerator equalPrincipalScheduleGenerator,

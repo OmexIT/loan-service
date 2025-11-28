@@ -13,7 +13,11 @@ import com.kifiya.assetfinance.loan.enums.ChargeCalculationMethod;
 import com.kifiya.assetfinance.loan.enums.ChargeTime;
 import com.kifiya.assetfinance.loan.enums.FeeApplicationMethod;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 
 /**
  * Represents a loan charge. This is a child entity of the Loan aggregate.

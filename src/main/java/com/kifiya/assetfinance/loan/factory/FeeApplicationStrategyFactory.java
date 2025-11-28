@@ -2,7 +2,6 @@ package com.kifiya.assetfinance.loan.factory;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.kifiya.assetfinance.loan.enums.FeeApplicationMethod;
@@ -17,7 +16,6 @@ public class FeeApplicationStrategyFactory {
 
 	private final List<FeeApplicationStrategy> strategies;
 
-	@Autowired
 	public FeeApplicationStrategyFactory(List<FeeApplicationStrategy> strategies) {
 		this.strategies = strategies;
 	}

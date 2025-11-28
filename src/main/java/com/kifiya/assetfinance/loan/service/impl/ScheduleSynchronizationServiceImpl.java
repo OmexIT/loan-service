@@ -279,11 +279,11 @@ public class ScheduleSynchronizationServiceImpl implements ScheduleSynchronizati
 		}
 
 		// If paid amount exceeds due amount by more than 10%, recalculate
-        return totalPaid.compareTo(totalDue.multiply(new BigDecimal("1.1"))) > 0;
+		return totalPaid.compareTo(totalDue.multiply(new BigDecimal("1.1"))) > 0;
 
 		// 3. If there are significant changes in interest rates or other loan terms
 		// This would be implemented based on business rules
-    }
+	}
 
 	// Helper methods
 

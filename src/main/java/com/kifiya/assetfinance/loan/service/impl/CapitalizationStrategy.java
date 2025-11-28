@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.util.Set;
 import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.kifiya.assetfinance.loan.enums.FeeApplicationMethod;
@@ -25,7 +24,6 @@ public class CapitalizationStrategy implements FeeApplicationStrategy {
 
 	private final RepaymentScheduleGenerator repaymentScheduleGenerator;
 
-	@Autowired
 	public CapitalizationStrategy(RepaymentScheduleGenerator equalInstallmentsScheduleGenerator) {
 		this.repaymentScheduleGenerator = equalInstallmentsScheduleGenerator;
 	}
